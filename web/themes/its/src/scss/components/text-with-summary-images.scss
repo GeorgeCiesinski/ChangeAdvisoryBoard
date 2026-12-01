@@ -1,0 +1,10 @@
+/**
+ * Styles images placed with CKEditor as opposed to image fields
+ */
+
+.field--type-text-with-summary {
+  > img {
+    max-width: 100%;
+    height: auto;
+  }
+}

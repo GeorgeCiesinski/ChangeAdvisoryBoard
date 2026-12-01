@@ -1,0 +1,49 @@
+uuid: 193b0d4e-789c-4a34-9288-3e429af96b97
+langcode: en
+status: true
+dependencies:
+  module:
+    - field_permissions
+    - node
+    - options
+third_party_settings:
+  field_permissions:
+    permission_type: custom
+id: node.field_senior_leadership_team
+field_name: field_senior_leadership_team
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: director_digital_solutions
+      label: 'Director, Platform'
+    -
+      value: director_enterprise_applications
+      label: 'Director, Applications'
+    -
+      value: director_information_technology_security_and_project_management
+      label: 'Director, Security and Delivery'
+    -
+      value: director_it_client_services
+      label: 'Director, Client Services'
+    -
+      value: director_it_security_and_strategic_lead_enterprise_web_project
+      label: 'Director, Security Strategy'
+    -
+      value: acting_director_project_management_office
+      label: 'Acting Director, Project Management'
+    -
+      value: delegate
+      label: Delegate
+    -
+      value: not_yet_voted
+      label: 'Not Yet Voted'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

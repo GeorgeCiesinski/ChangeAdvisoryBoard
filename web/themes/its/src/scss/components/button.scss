@@ -1,0 +1,45 @@
+/**
+ * Styles Buttons
+ */
+
+@use '../abstracts' as *;
+
+button,
+input.button,
+a.button {
+  cursor: pointer;
+  position: relative;
+  padding: 0.25rem;
+  width: 7rem;
+  // font-weight: bold;
+  color: white;
+  background-color: $primary-blue-500;
+  border: 1px solid $primary-blue-500;
+  border-radius: $radius-sm;
+
+  &:hover {
+    background-color: $primary-blue-400;
+    border-color: $primary-blue-400;
+
+    top: -0.25rem;
+    filter: drop-shadow(3px 3px 3px $primary-blue-300);
+  }
+}
+
+a.button {
+  text-decoration: none;
+}
+
+.button-secondary,
+a.button-yellow {
+  background-color: $primary-yellow-500;
+  border: 1px solid $primary-yellow-500;
+}
+
+#new-request {
+  padding: 0.5rem 0.25rem;
+  font-size: 1.25rem;
+  font-weight: bold;
+  width: 10rem;
+  text-align: center;
+}

@@ -1,0 +1,698 @@
+uuid: c11cb2f8-cb8f-49d2-95c9-c53c1d39775c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.change_request.field_advisors
+    - field.field.node.change_request.field_advisors_vetted
+    - field.field.node.change_request.field_affected_services
+    - field.field.node.change_request.field_backout_plan
+    - field.field.node.change_request.field_backout_trigger
+    - field.field.node.change_request.field_board_outcome
+    - field.field.node.change_request.field_cab_approval_outages
+    - field.field.node.change_request.field_chair_approval
+    - field.field.node.change_request.field_chair_notes
+    - field.field.node.change_request.field_change_category
+    - field.field.node.change_request.field_change_complexity
+    - field.field.node.change_request.field_change_executed
+    - field.field.node.change_request.field_change_familiarity
+    - field.field.node.change_request.field_change_owners
+    - field.field.node.change_request.field_change_reason
+    - field.field.node.change_request.field_change_requesters
+    - field.field.node.change_request.field_communication_recipients
+    - field.field.node.change_request.field_community_message
+    - field.field.node.change_request.field_complexity_explanation
+    - field.field.node.change_request.field_contributors
+    - field.field.node.change_request.field_date_and_time
+    - field.field.node.change_request.field_design_steps
+    - field.field.node.change_request.field_design_testing
+    - field.field.node.change_request.field_desired_result
+    - field.field.node.change_request.field_digital_solutions
+    - field.field.node.change_request.field_digital_solutions_delegate
+    - field.field.node.change_request.field_emergency_contact
+    - field.field.node.change_request.field_endorsement
+    - field.field.node.change_request.field_enterprise_applications
+    - field.field.node.change_request.field_enterprise_delegate
+    - field.field.node.change_request.field_familiarity_explanation
+    - field.field.node.change_request.field_impact_explanation
+    - field.field.node.change_request.field_impacted_areas
+    - field.field.node.change_request.field_impacted_services
+    - field.field.node.change_request.field_issues_experienced
+    - field.field.node.change_request.field_it_client_services
+    - field.field.node.change_request.field_it_security
+    - field.field.node.change_request.field_it_security_delegate
+    - field.field.node.change_request.field_itcs_delegate
+    - field.field.node.change_request.field_outage_gap
+    - field.field.node.change_request.field_outage_window
+    - field.field.node.change_request.field_pm_office_delegate
+    - field.field.node.change_request.field_post_release_issues
+    - field.field.node.change_request.field_potential_impact_of_failur
+    - field.field.node.change_request.field_production_testing
+    - field.field.node.change_request.field_project_management_office
+    - field.field.node.change_request.field_proposed_change
+    - field.field.node.change_request.field_rationale
+    - field.field.node.change_request.field_release_steps
+    - field.field.node.change_request.field_request_id
+    - field.field.node.change_request.field_required_resources
+    - field.field.node.change_request.field_senior_leadership_delegate
+    - field.field.node.change_request.field_senior_leadership_team
+    - field.field.node.change_request.field_status
+    - field.field.node.change_request.field_success
+    - field.field.node.change_request.field_support_centre_instruction
+    - field.field.node.change_request.field_urgency
+    - node.type.change_request
+  module:
+    - datetime_range
+    - field_group
+    - options
+    - text
+    - user
+third_party_settings:
+  field_group:
+    group_basic_information_live:
+      children:
+        - field_request_id
+        - field_change_owners
+        - field_change_requesters
+        - field_emergency_contact
+        - field_date_and_time
+      label: 'Basic Information'
+      parent_name: ''
+      region: content
+      weight: 1
+      format_type: fieldset
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        description: ''
+    group_classification:
+      children:
+        - field_change_category
+        - field_change_reason
+        - field_urgency
+      label: Classification
+      parent_name: ''
+      region: content
+      weight: 2
+      format_type: fieldset
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        description: ''
+    group_details:
+      children:
+        - field_proposed_change
+        - field_rationale
+      label: Details
+      parent_name: ''
+      region: content
+      weight: 3
+      format_type: fieldset
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        description: ''
+    group_design:
+      children:
+        - field_design_steps
+        - field_design_testing
+        - field_advisors
+        - field_advisors_vetted
+        - field_contributors
+      label: Design
+      parent_name: ''
+      region: content
+      weight: 4
+      format_type: fieldset
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        description: ''
+    group_release:
+      children:
+        - field_release_steps
+        - field_affected_services
+        - field_required_resources
+        - field_production_testing
+      label: Release
+      parent_name: ''
+      region: content
+      weight: 5
+      format_type: fieldset
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        description: ''
+    group_risk:
+      children:
+        - field_change_complexity
+        - field_complexity_explanation
+        - field_change_familiarity
+        - field_familiarity_explanation
+        - field_potential_impact_of_failur
+        - field_impact_explanation
+      label: Risk
+      parent_name: ''
+      region: content
+      weight: 7
+      format_type: fieldset
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        description: ''
+    group_backout:
+      children:
+        - field_backout_plan
+        - field_backout_trigger
+      label: Backout
+      parent_name: ''
+      region: content
+      weight: 8
+      format_type: fieldset
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        description: ''
+    group_communication:
+      children:
+        - field_community_message
+        - field_communication_recipients
+        - field_support_centre_instruction
+      label: Communication
+      parent_name: ''
+      region: content
+      weight: 9
+      format_type: fieldset
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        description: ''
+    group_sign_:
+      children:
+        - field_board_outcome
+        - field_status
+        - field_success
+        - field_change_executed
+        - field_issues_experienced
+        - field_desired_result
+        - field_post_release_issues
+      label: 'Sign Off'
+      parent_name: ''
+      region: content
+      weight: 12
+      format_type: fieldset
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        description: ''
+    group_chair:
+      children:
+        - field_chair_approval
+        - field_chair_notes
+      label: Chair
+      parent_name: ''
+      region: content
+      weight: 10
+      format_type: fieldset
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        description: ''
+    group_endorsement:
+      children:
+        - field_senior_leadership_team
+        - field_senior_leadership_delegate
+        - field_digital_solutions
+        - field_digital_solutions_delegate
+        - field_enterprise_applications
+        - field_enterprise_delegate
+        - field_it_client_services
+        - field_itcs_delegate
+        - field_it_security
+        - field_it_security_delegate
+        - field_project_management_office
+        - field_pm_office_delegate
+      label: Endorsement
+      parent_name: ''
+      region: content
+      weight: 11
+      format_type: fieldset
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        description: ''
+    group_outage:
+      children:
+        - field_cab_approval_outages
+        - field_impacted_areas
+        - field_impacted_services
+        - field_outage_gap
+        - field_outage_window
+      label: Outage
+      parent_name: ''
+      region: content
+      weight: 6
+      format_type: fieldset
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        label_as_html: false
+        description: ''
+id: node.change_request.default
+targetEntityType: node
+bundle: change_request
+mode: default
+content:
+  field_advisors:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 8
+    region: content
+  field_advisors_vetted:
+    type: boolean
+    label: above
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 9
+    region: content
+  field_affected_services:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 9
+    region: content
+  field_backout_plan:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 9
+    region: content
+  field_backout_trigger:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 10
+    region: content
+  field_board_outcome:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 39
+    region: content
+  field_cab_approval_outages:
+    type: boolean
+    label: above
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 13
+    region: content
+  field_chair_approval:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 11
+    region: content
+  field_chair_notes:
+    type: text_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 13
+    region: content
+  field_change_category:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_change_complexity:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 11
+    region: content
+  field_change_executed:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 43
+    region: content
+  field_change_familiarity:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 13
+    region: content
+  field_change_owners:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_change_reason:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  field_change_requesters:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_communication_recipients:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 14
+    region: content
+  field_community_message:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 13
+    region: content
+  field_complexity_explanation:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 12
+    region: content
+  field_contributors:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 10
+    region: content
+  field_date_and_time:
+    type: daterange_default
+    label: above
+    settings:
+      timezone_override: ''
+      format_type: custom_medium_date
+      from_to: both
+      separator: '-'
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  field_design_steps:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  field_design_testing:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 7
+    region: content
+  field_desired_result:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 45
+    region: content
+  field_digital_solutions:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 13
+    region: content
+  field_digital_solutions_delegate:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 14
+    region: content
+  field_emergency_contact:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_enterprise_applications:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 15
+    region: content
+  field_enterprise_delegate:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 16
+    region: content
+  field_familiarity_explanation:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 14
+    region: content
+  field_impact_explanation:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 17
+    region: content
+  field_impacted_areas:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 14
+    region: content
+  field_impacted_services:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 15
+    region: content
+  field_issues_experienced:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 44
+    region: content
+  field_it_client_services:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 17
+    region: content
+  field_it_security:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 19
+    region: content
+  field_it_security_delegate:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 20
+    region: content
+  field_itcs_delegate:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 18
+    region: content
+  field_outage_gap:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 16
+    region: content
+  field_outage_window:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 17
+    region: content
+  field_pm_office_delegate:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 22
+    region: content
+  field_post_release_issues:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 46
+    region: content
+  field_potential_impact_of_failur:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 16
+    region: content
+  field_production_testing:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 11
+    region: content
+  field_project_management_office:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 21
+    region: content
+  field_proposed_change:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_rationale:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  field_release_steps:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 7
+    region: content
+  field_request_id:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_required_resources:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 10
+    region: content
+  field_senior_leadership_delegate:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 12
+    region: content
+  field_senior_leadership_team:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 11
+    region: content
+  field_status:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 40
+    region: content
+  field_success:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 41
+    region: content
+  field_support_centre_instruction:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 15
+    region: content
+  field_urgency:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 7
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  field_endorsement: true

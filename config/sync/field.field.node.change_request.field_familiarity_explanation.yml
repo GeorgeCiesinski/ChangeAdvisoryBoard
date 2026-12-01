@@ -1,0 +1,19 @@
+uuid: aa87ce67-bc4c-4ea1-85c9-a2ed6ba1958a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_familiarity_explanation
+    - node.type.change_request
+id: node.change_request.field_familiarity_explanation
+field_name: field_familiarity_explanation
+entity_type: node
+bundle: change_request
+label: 'Familiarity Explanation'
+description: 'Explanation for Change Familiarity.'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

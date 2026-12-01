@@ -1,0 +1,29 @@
+uuid: 431e088c-be63-4e2d-ae05-521538fd5d6d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_senior_leadership_delegate
+    - node.type.change_request
+    - taxonomy.vocabulary.delegates
+id: node.change_request.field_senior_leadership_delegate
+field_name: field_senior_leadership_delegate
+entity_type: node
+bundle: change_request
+label: 'Leadership Team Delegates'
+description: 'Leadership Team delegate first and last name. Separate individuals using commas.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      delegates: delegates
+    sort:
+      field: name
+      direction: asc
+    auto_create: true
+    auto_create_bundle: ''
+field_type: entity_reference

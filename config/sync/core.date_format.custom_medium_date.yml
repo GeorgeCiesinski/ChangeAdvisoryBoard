@@ -1,0 +1,8 @@
+uuid: c947112e-52ad-4e72-8a9c-a678143c40e2
+langcode: en
+status: true
+dependencies: {  }
+id: custom_medium_date
+label: 'Custom Medium Date'
+locked: false
+pattern: 'D, m/d/Y - h:i a'

@@ -1,0 +1,18 @@
+/**
+ * Base styles
+ */
+
+ul {
+  padding-inline-start: 1rem;
+}
+
+div.center-content {
+  display: flex;
+  justify-content: center;
+}
+
+// Vertical padding - 2rem
+.py-2 {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}

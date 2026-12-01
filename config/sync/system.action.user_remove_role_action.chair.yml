@@ -1,0 +1,14 @@
+uuid: bd1a8f52-114d-43a6-b506-905ad07b01c9
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.chair
+  module:
+    - user
+id: user_remove_role_action.chair
+label: 'Remove the chair role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: chair

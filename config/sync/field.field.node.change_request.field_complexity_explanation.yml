@@ -1,0 +1,19 @@
+uuid: 9400603f-b07e-4e1f-b23d-e01702cd5ba3
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_complexity_explanation
+    - node.type.change_request
+id: node.change_request.field_complexity_explanation
+field_name: field_complexity_explanation
+entity_type: node
+bundle: change_request
+label: 'Complexity Explanation'
+description: 'Explanation for Change Complexity.'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

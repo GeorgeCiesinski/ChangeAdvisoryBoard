@@ -1,0 +1,34 @@
+uuid: 87b6511a-8eee-4a69-bc5f-09502ff74d98
+langcode: en
+status: true
+dependencies:
+  module:
+    - field_permissions
+    - node
+    - options
+third_party_settings:
+  field_permissions:
+    permission_type: custom
+id: node.field_project_management_office
+field_name: field_project_management_office
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: project_portfolio_intake_manager
+      label: 'Project & Portfolio Intake Manager'
+    -
+      value: delegate
+      label: Delegate
+    -
+      value: not_yet_voted
+      label: 'Not Yet Voted'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

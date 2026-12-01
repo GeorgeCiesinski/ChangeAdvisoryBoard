@@ -1,0 +1,9 @@
+.align-center.media--type-remote-video {
+  display: flex;
+  justify-content: center;
+  padding: 3rem;
+
+  .field--name-field-media-oembed-video {
+    width: fit-content;
+  }
+}

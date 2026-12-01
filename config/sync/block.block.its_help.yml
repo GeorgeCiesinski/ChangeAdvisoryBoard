@@ -1,0 +1,22 @@
+uuid: d94475f2-da47-45ef-9630-9a7517503311
+langcode: en
+status: false
+dependencies:
+  module:
+    - help
+  theme:
+    - its
+_core:
+  default_config_hash: VfPFqqxfkomud5CO8DUijw85QIl9GIxh_nIxLOYESxg
+id: its_help
+theme: its
+region: sidebar_first
+weight: -8
+provider: null
+plugin: help_block
+settings:
+  id: help_block
+  label: Help
+  label_display: '0'
+  provider: help
+visibility: {  }

@@ -1,0 +1,25 @@
+uuid: b4ba65b0-c09b-4611-a452-49afa8f1c97b
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - its
+_core:
+  default_config_hash: n_nlgjggHVfQt2H__zvLOKB2YtjPDbQ5tHijF9LE1aM
+id: its_site_branding
+theme: its
+region: header
+weight: -8
+provider: null
+plugin: system_branding_block
+settings:
+  id: system_branding_block
+  label: 'Site branding'
+  label_display: '0'
+  provider: system
+  use_site_logo: true
+  use_site_name: true
+  use_site_slogan: true
+visibility: {  }

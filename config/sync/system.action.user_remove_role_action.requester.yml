@@ -1,0 +1,14 @@
+uuid: 2d5e6f84-40c3-4bcd-85c4-c7f8bf57e47e
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.requester
+  module:
+    - user
+id: user_remove_role_action.requester
+label: 'Remove the Requester role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: requester

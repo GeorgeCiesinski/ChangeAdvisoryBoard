@@ -1,0 +1,115 @@
+<?php
+
+/**
+ * @file
+ * Custom Charts configuration and statistics view date-window overrides.
+ */
+
+use Drupal\views\ViewExecutable;
+
+/**
+ * Implements hook_chart_alter().
+ */
+function charts_config_chart_alter(array &$element, $chart_id) {
+  $element['#title_font_size'] = 20;
+  $element['#title_font_weight'] = 'bold';
+  $element['#title_color'] = '#004B78';
+  $element['#labels_font_size'] = 20;
+
+  // Success column (block_1) and Outcome donut (attachment_2).
+  if ($chart_id === 'duplicate_of_statistics_block_1' || $chart_id === 'duplicate_of_statistics_attachment_2') {
+    $element['#colors'] = [
+      '#00954A',
+      '#0000FF',
+      '#FF9A1F',
+      '#FF0000',
+      '#7F00FF',
+      '#DA70D6',
+      '#008080',
+      '#43e8d8',
+      '#FDDA0D',
+      '#800020',
+    ];
+  }
+
+  // Urgency donut (attachment_1).
+  if ($chart_id === 'duplicate_of_statistics_attachment_1') {
+    $element['#colors'] = [
+      '#FF9A1F',
+      '#FF0000',
+      '#00954A',
+      '#0000FF',
+      '#7F00FF',
+      '#DA70D6',
+      '#008080',
+      '#43e8d8',
+      '#FDDA0D',
+      '#800020',
+    ];
+  }
+}
+
+/**
+ * Implements hook_views_pre_view().
+ *
+ * Bound Statistics-by-Start-Date charts to the 365 days ending at the most
+ * recent change-request start datetime, instead of a rolling window from "now".
+ */
+function charts_config_views_pre_view(ViewExecutable $view, $display_id, array &$args) {
+  if ($view->id() !== 'duplicate_of_statistics') {
+    return;
+  }
+
+  $filters = $view->display_handler->getOption('filters') ?: [];
+  if (!isset($filters['field_date_and_time_value'])) {
+    return;
+  }
+
+  $range = charts_config_change_request_start_window();
+  if ($range === NULL) {
+    return;
+  }
+
+  $filters['field_date_and_time_value']['value'] = [
+    'min' => $range['min'],
+    'max' => $range['max'],
+    'value' => '',
+    'type' => 'date',
+  ];
+  $view->display_handler->overrideOption('filters', $filters);
+}
+
+/**
+ * Absolute start/end datetimes for the stats window.
+ *
+ * @return array{min: string, max: string}|null
+ *   Storage-format datetimes, or NULL when no published change requests exist.
+ */
+function charts_config_change_request_start_window(): ?array {
+  $database = \Drupal::database();
+  $max = $database->query(
+    "SELECT MAX(d.field_date_and_time_value)
+     FROM {node__field_date_and_time} d
+     INNER JOIN {node_field_data} n ON n.nid = d.entity_id AND n.langcode = d.langcode
+     WHERE n.status = 1 AND n.type = :type AND d.deleted = 0",
+    [':type' => 'change_request']
+  )->fetchField();
+
+  if (!$max) {
+    return NULL;
+  }
+
+  try {
+    $end = new \DateTimeImmutable((string) $max);
+  }
+  catch (\Exception $e) {
+    return NULL;
+  }
+
+  $start = $end->modify('-365 days');
+
+  return [
+    'min' => $start->format('Y-m-d\TH:i:s'),
+    'max' => $end->format('Y-m-d\TH:i:s'),
+  ];
+}

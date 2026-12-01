@@ -1,0 +1,29 @@
+uuid: 8fd79d1d-0f62-49cb-96a5-b3a739d95052
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.change_requests
+  module:
+    - system
+    - views
+  theme:
+    - its
+id: its_views_block__change_requests_block_1
+theme: its
+region: content
+weight: -4
+provider: null
+plugin: 'views_block:change_requests-block_1'
+settings:
+  id: 'views_block:change_requests-block_1'
+  label: ''
+  label_display: visible
+  provider: views
+  views_label: ''
+  items_per_page: none
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '<front>'

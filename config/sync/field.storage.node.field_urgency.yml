@@ -1,0 +1,30 @@
+uuid: dc4d1433-9819-40f6-b8a2-adeee35c8b84
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - options
+id: node.field_urgency
+field_name: field_urgency
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: 'Low (3 days or more)'
+      label: 'Regular (3 or more days)'
+    -
+      value: 'Medium (Fewer than 3 days)'
+      label: 'Urgent (Less than 3 days)'
+    -
+      value: 'High (Emergency)'
+      label: 'Emergency (Immediate)'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

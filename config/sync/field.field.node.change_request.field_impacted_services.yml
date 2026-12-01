@@ -1,0 +1,19 @@
+uuid: 3e5dc8e1-a384-43b4-bda4-4b524c75d843
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_impacted_services
+    - node.type.change_request
+id: node.change_request.field_impacted_services
+field_name: field_impacted_services
+entity_type: node
+bundle: change_request
+label: 'If yes, please identify the impacted services'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

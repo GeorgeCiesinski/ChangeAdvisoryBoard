@@ -1,0 +1,70 @@
+# ITS theme libraries.
+# global is attached from its.info.yml (every page).
+# Extend libraries attach when core/user libraries load.
+
+global:
+  vite: true
+  css:
+    theme:
+      src/scss/global.scss: {}
+  js:
+    src/js/global.js: { attributes: { type: module } }
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+    - core/jquery
+    - core/once
+
+dialog:
+  vite: true
+  css:
+    component:
+      src/scss/components/dialog.scss: {}
+
+dropbutton:
+  vite: true
+  css:
+    component:
+      src/scss/components/dropbutton.scss: {}
+
+file:
+  vite: true
+  css:
+    component:
+      src/scss/components/file.scss: {}
+
+image-widget:
+  vite: true
+  css:
+    component:
+      src/scss/components/image-widget.scss: {}
+
+indented:
+  vite: true
+  css:
+    component:
+      src/scss/components/indented.scss: {}
+
+node:
+  vite: true
+  css:
+    component:
+      src/scss/components/node.scss: {}
+
+progress:
+  vite: true
+  css:
+    component:
+      src/scss/components/progress.scss: {}
+
+search-results:
+  vite: true
+  css:
+    component:
+      src/scss/components/search-results.scss: {}
+
+user:
+  vite: true
+  css:
+    component:
+      src/scss/components/user.scss: {}

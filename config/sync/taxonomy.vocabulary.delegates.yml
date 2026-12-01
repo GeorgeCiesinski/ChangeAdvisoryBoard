@@ -1,0 +1,9 @@
+uuid: f13908c0-105c-4fea-90d8-afc8e6ede925
+langcode: en
+status: true
+dependencies: {  }
+name: Delegates
+vid: delegates
+description: 'List of people who can act as delegates on behalf of teams.'
+weight: 0
+new_revision: false

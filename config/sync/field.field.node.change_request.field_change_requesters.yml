@@ -1,0 +1,29 @@
+uuid: 888929b8-006b-41af-bb5a-6b6d8bc4c825
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_change_requesters
+    - node.type.change_request
+    - taxonomy.vocabulary.change_requesters
+id: node.change_request.field_change_requesters
+field_name: field_change_requesters
+entity_type: node
+bundle: change_request
+label: 'Change Requester(s)'
+description: 'First and Last name(s) of Change Requester(s). Separate each person with a comma. '
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      change_requesters: change_requesters
+    sort:
+      field: name
+      direction: asc
+    auto_create: true
+    auto_create_bundle: ''
+field_type: entity_reference

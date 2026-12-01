@@ -1,0 +1,78 @@
+<?php
+
+use Drupal\Core\Form\FormStateInterface;
+
+/**
+ * Implements hook_form_alter() to add custom validation.
+ */
+function custom_form_validation_form_alter(array &$form, FormStateInterface $form_state, $form_id) {
+  // Outputs form_id to message
+  // \Drupal::messenger()->addMessage(t('Form ID: @form_id', ['@form_id' => $form_id]));
+
+  // Check if the form is node-change-request-form
+  if ($form_id == 'node_change_request_form') {
+    // Add custom validation handler.
+    $form['#validate'][] = 'custom_form_validation_custom_validation';
+  }
+}
+
+/**
+ * Custom validation handler to check for special characters in all fields.
+ */
+function custom_form_validation_custom_validation(array &$form, FormStateInterface $form_state) {
+  // Iterate over all form fields.
+  foreach ($form_state->getValues() as $field_name => $value) {
+    // Use \Drupal::messenger()->addMessage() to print the field name and value for debugging.
+    // \Drupal::messenger()->addMessage(t('Checking field @field_name with value @value', ['@field_name' => $field_name, '@value' => json_encode($value)]));
+
+    if (is_list_text_field($field_name, $value)) {
+      continue;
+    }
+
+    // Recursively check all values.
+    if (!validate_no_brackets($field_name, $value, $form_state)) {
+      break; // Stop further validation if an error is found.
+    }
+  }
+}
+
+/**
+ * Recursively validate values to ensure no brackets are present.
+ */
+function validate_no_brackets($field_name, $value, FormStateInterface $form_state) {
+  if (is_string($value)) {
+    if (strpos($value, '(') !== FALSE || strpos($value, ')') !== FALSE) {
+      // Set an error message and mark the form as invalid.
+      $form_state->setErrorByName($field_name, t('The field @name cannot contain bracket characters like ( or ).', ['@name' => $field_name]));
+      return FALSE;
+    }
+  } elseif (is_array($value)) {
+    foreach ($value as $sub_value) {
+      if (!validate_no_brackets($field_name, $sub_value, $form_state)) {
+        return FALSE; // Stop further validation if an error is found in a nested value.
+      }
+    }
+  }
+  return TRUE;
+}
+
+/**
+ * Check if the field is of type List (text).
+ */
+function is_list_text_field($field_name) {
+  // Load the field definitions for the node entity and the specific bundle.
+  $field_definitions = \Drupal::service('entity_field.manager')->getFieldDefinitions('node', 'change_request');
+
+  if (isset($field_definitions[$field_name])) {
+    $field_definition = $field_definitions[$field_name];
+    $field_type = $field_definition->getType();
+
+    // Output the field type for debugging.
+    // \Drupal::messenger()->addMessage(t('Field @field_name has the type @field_type', ['@field_name' => $field_name, '@field_type' => $field_type]));
+
+    // Check if the field type is 'list_string'.
+    return $field_type === 'list_string';
+  }
+
+  return FALSE;
+}

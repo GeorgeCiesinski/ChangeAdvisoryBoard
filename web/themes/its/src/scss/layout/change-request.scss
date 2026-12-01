@@ -1,0 +1,23 @@
+/**
+ * Styles Submitted Change Requests which appear as articles
+ */
+
+@use '../abstracts' as *;
+
+article {
+  > footer {
+    padding: 0.5rem 0;
+  }
+
+  > div {
+    > div {
+      padding: 0.5rem 0;
+    }
+  }
+}
+
+// Create Change Request Button Spacing
+.form-actions {
+  display: flex;
+  gap: 1rem;
+}

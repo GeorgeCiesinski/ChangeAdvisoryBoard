@@ -1,0 +1,17 @@
+uuid: aeefcde5-88a3-414b-9477-1b7378388b4f
+langcode: en
+status: true
+dependencies:
+  module:
+    - menu_ui
+third_party_settings:
+  menu_ui:
+    available_menus: {  }
+    parent: ''
+name: 'Change Request'
+type: change_request
+description: 'Use Change Requests to create new Change Requests submitted to the Change Advisory Board.'
+help: null
+new_revision: true
+preview_mode: 0
+display_submitted: true

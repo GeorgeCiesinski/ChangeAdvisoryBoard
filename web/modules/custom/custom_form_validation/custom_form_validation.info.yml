@@ -1,0 +1,5 @@
+name: 'custom_form_validation'
+type: module
+core_version_requirement: ^10
+description: 'Forbids usage of brackets in form responses'
+package: 'ITS'

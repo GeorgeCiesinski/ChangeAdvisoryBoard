@@ -1,0 +1,21 @@
+uuid: 50761fad-1385-4582-b4ec-87644de1658b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_potential_impact_of_failur
+    - node.type.change_request
+  module:
+    - options
+id: node.change_request.field_potential_impact_of_failur
+field_name: field_potential_impact_of_failur
+entity_type: node
+bundle: change_request
+label: 'Potential Impact of Failure'
+description: 'Potential Impact if change is unsuccessful. Choose the number that best represents your response, with 1 being low potential impact and 5 being high potential impact.'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

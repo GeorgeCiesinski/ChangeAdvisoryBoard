@@ -1,0 +1,37 @@
+uuid: ebf188d9-73cc-4a07-9750-2c4e7dea242b
+langcode: en
+status: true
+dependencies:
+  module:
+    - field_permissions
+    - node
+    - options
+third_party_settings:
+  field_permissions:
+    permission_type: custom
+id: node.field_success
+field_name: field_success
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: 'Fully Successful'
+      label: 'Fully Successful'
+    -
+      value: 'Partially Successful'
+      label: 'Partially Successful'
+    -
+      value: Unsuccessful
+      label: Unsuccessful
+    -
+      value: Pending
+      label: Pending
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

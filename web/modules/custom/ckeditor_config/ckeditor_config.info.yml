@@ -1,0 +1,5 @@
+name: 'ckeditor_config'
+type: module
+core_version_requirement: ^10
+description: 'Adds custom configuration to CKeditor content display.'
+package: 'ITS'

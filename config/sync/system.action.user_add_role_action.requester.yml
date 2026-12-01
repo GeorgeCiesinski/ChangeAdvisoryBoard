@@ -1,0 +1,14 @@
+uuid: 9142cf12-1340-4490-9bd3-7db184dc32f5
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.requester
+  module:
+    - user
+id: user_add_role_action.requester
+label: 'Add the Requester role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: requester

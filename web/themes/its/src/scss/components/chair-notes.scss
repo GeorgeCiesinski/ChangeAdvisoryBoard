@@ -1,0 +1,15 @@
+/**
+ * Styles the chair notes wrapper and shrinks CKEditor
+ */
+
+@use '../abstracts' as *;
+
+#edit-field-chair-notes-wrapper {
+  width: 99%;
+}
+
+@include breakpoint(md) {
+  #edit-field-chair-notes-wrapper {
+    width: 100%;
+  }
+}

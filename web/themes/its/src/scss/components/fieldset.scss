@@ -1,0 +1,90 @@
+/**
+ * Style for the form fieldset element
+ */
+
+@use '../abstracts' as *;
+
+// H3 font for first level fieldset legend, but not for second level and onwards
+form {
+  > fieldset {
+    > legend {
+      > span {
+        font-size: $font-size-h3;
+      }
+    }
+  }
+}
+
+fieldset {
+  box-sizing: border-box;
+  width: 100%;
+  border: 1px solid $primary-blue-200;
+  border-radius: $radius-md;
+  margin: 2rem 0 2rem 0;
+  overflow-x: scroll;
+  overflow-y: hidden;
+
+  fieldset {
+    margin: 0;
+  }
+
+  h4 {
+    color: $primary-blue-500;
+  }
+}
+
+// Bold all fieldset legends
+.fieldset-legend {
+  color: $primary-blue-500;
+  font-weight: bold;
+}
+
+.fieldset-wrapper {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0.5rem 0 0.5rem 0;
+  max-width: 100%;
+
+  > .field--type-string,
+  .field--type-entity-reference,
+  .field--type-list-string {
+    > div {
+      display: flex;
+      flex-direction: column;
+    }
+  }
+
+  // Spacing between
+  .description {
+    padding: 0.25rem 0;
+  }
+}
+
+.flex-row {
+  > .fieldset-wrapper {
+    > .field--type-datetime {
+      width: 100%;
+    }
+  }
+}
+
+@include breakpoint(md) {
+  fieldset {
+    overflow-x: hidden;
+    overflow-y: hidden;
+  }
+
+  .flex-row {
+    > .fieldset-wrapper {
+      flex-direction: row;
+
+      > .field--type-datetime {
+        flex: 1;
+        min-width: 20.75rem;
+      }
+    }
+  }
+}

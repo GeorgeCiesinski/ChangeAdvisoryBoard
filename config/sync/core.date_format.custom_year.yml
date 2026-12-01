@@ -1,0 +1,8 @@
+uuid: 9aee2687-44f1-412c-ae7d-a8398e8823db
+langcode: en
+status: true
+dependencies: {  }
+id: custom_year
+label: 'Custom Year/Month'
+locked: false
+pattern: 'y - M'

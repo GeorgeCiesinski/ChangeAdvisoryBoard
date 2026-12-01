@@ -1,0 +1,19 @@
+uuid: 1b1ce6f8-ce03-403d-a930-7925f695e329
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_proposed_change
+    - node.type.change_request
+id: node.change_request.field_proposed_change
+field_name: field_proposed_change
+entity_type: node
+bundle: change_request
+label: 'Proposed Change'
+description: 'What is the proposed change?'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

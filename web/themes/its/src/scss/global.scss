@@ -1,0 +1,59 @@
+/**
+ * @file
+ * Sitewide Vite CSS entry for chrome, typography, and shared components.
+ *
+ * Library-extend and override styles stay as separate Vite / Sass entries.
+ */
+
+@use 'base/base';
+@use 'base/typography';
+@use 'components/action-links';
+@use 'components/brand';
+@use 'components/breadcrumb';
+@use 'components/button';
+@use 'components/change-request-custom-fields';
+@use 'components/container-inline';
+@use 'components/details';
+@use 'components/display-name';
+@use 'components/edit-account';
+@use 'components/expand-filters';
+@use 'components/exposed-filters';
+@use 'components/field';
+@use 'components/fieldset';
+@use 'components/filters';
+@use 'components/form' as component_form;
+@use 'components/hamburger-menu';
+@use 'components/icons';
+@use 'components/inline-form';
+@use 'components/input';
+@use 'components/item-list';
+@use 'components/link';
+@use 'components/links';
+@use 'components/menu';
+@use 'components/menu-submenu';
+@use 'components/messages';
+@use 'components/more-link';
+@use 'components/pager';
+@use 'components/remote-video';
+@use 'components/search-bar';
+@use 'components/select';
+@use 'components/stats';
+@use 'components/tabledrag';
+@use 'components/tables';
+@use 'components/tableselect';
+@use 'components/tablesort';
+@use 'components/tabs';
+@use 'components/taxonomy-list';
+@use 'components/text-with-summary-images';
+@use 'components/textarea';
+@use 'components/time';
+@use 'components/ui-dialog';
+@use 'components/vertical-tabs';
+@use 'components/chair-notes';
+@use 'layout/change-request';
+@use 'layout/content-regions';
+@use 'layout/form' as layout_form;
+@use 'layout/header';
+@use 'layout/layout-container';
+@use 'layout/navigation';
+@use 'layout/view-table';

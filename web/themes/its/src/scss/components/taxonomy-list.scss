@@ -1,0 +1,13 @@
+/**
+ * Style for the taxonomy lists
+ */
+
+@use '../abstracts' as *;
+
+.taxonomy-list {
+  > .view-content {
+    border: 1px solid $primary-blue-200;
+    border-radius: $radius-md;
+    padding: 0.5rem;
+  }
+}

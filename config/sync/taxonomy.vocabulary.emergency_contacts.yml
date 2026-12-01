@@ -1,0 +1,9 @@
+uuid: ee900fa6-063e-40c6-95e9-b27ad4a8c876
+langcode: en
+status: true
+dependencies: {  }
+name: 'Emergency Contacts'
+vid: emergency_contacts
+description: 'Emergency Contact First and Last Name'
+weight: 0
+new_revision: false

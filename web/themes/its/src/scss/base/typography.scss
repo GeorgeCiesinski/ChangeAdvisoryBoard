@@ -1,0 +1,60 @@
+/**
+ * Font and font styles to be used throughout the ITS theme
+ */
+
+@use '../abstracts' as *;
+
+/**
+ * roboto-mono-regular - latin  
+ * 
+ * Monospace font used for width: _ch; styling where elements are set to multiples
+ * of a single character width.
+ */
+@font-face {
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: 'Roboto Mono';
+  font-style: normal;
+  font-weight: 400;
+  src: url('../../fonts/roboto-mono-v23-latin-regular.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+  font-display: swap;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  font-family: 'Open sans', Helvetica, Arial, sans-serif;
+  font-size: 100%; // Uses browser's default font-size setting - allows users to control font size
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: $primary-blue-500;
+  margin: 3rem 0;
+}
+
+h1 {
+  font-size: 2rem;
+}
+
+h2 {
+  font-size: 1.6rem;
+}
+
+h3 {
+  font-size: 1.4rem;
+}
+
+h4 {
+  font-size: 1.3rem;
+}
+
+h5 {
+  font-size: 1.2rem;
+}
+
+h6 {
+  font-size: 1.1rem;
+}

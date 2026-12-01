@@ -1,0 +1,24 @@
+uuid: a1806069-bc4d-457c-8958-c090a3c183bc
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_chair_notes
+    - filter.format.basic_html
+    - node.type.change_request
+  module:
+    - text
+id: node.change_request.field_chair_notes
+field_name: field_chair_notes
+entity_type: node
+bundle: change_request
+label: 'Chair Notes'
+description: 'Change Advisory Board meeting notes.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - basic_html
+field_type: text_long

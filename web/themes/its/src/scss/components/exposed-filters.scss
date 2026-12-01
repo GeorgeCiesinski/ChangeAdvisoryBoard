@@ -1,0 +1,62 @@
+/**
+ * @file
+ * Visual styles for exposed filters.
+ */
+
+.exposed-filters {
+  .filters {
+    float: left; /* LTR */
+    margin-right: 1em; /* LTR */
+  }
+
+  .form-item {
+    margin: 0 0 0.1em 0;
+    padding: 0;
+
+    label {
+      float: left; /* LTR */
+      width: 10em;
+      font-weight: normal;
+    }
+  }
+
+  .form-select {
+    width: 14em;
+  }
+
+  .current-filters {
+    margin-bottom: 1em;
+
+    .placeholder {
+      font-weight: bold;
+      font-style: normal;
+    }
+  }
+
+  .additional-filters {
+    float: left; /* LTR */
+    margin-right: 1em; /* LTR */
+  }
+}
+
+[dir='rtl'] {
+  .exposed-filters {
+    .filters {
+      float: right;
+      margin-right: 0;
+      margin-left: 1em;
+    }
+
+    .form-item {
+      label {
+        float: right;
+      }
+    }
+
+    .additional-filters {
+      float: right;
+      margin-right: 0;
+      margin-left: 1em;
+    }
+  }
+}

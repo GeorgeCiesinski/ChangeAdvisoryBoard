@@ -1,0 +1,22 @@
+uuid: 72400296-a67b-4dc7-ba56-9eea094f9699
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: content_iterator
+label: 'Change Request Iterator'
+type: 'canonical_entities:node'
+pattern: '/[node:content-type]/[node:nid]'
+selection_criteria:
+  bfa7417d-9925-4b07-886c-5db36502d55c:
+    id: 'entity_bundle:node'
+    negate: false
+    uuid: bfa7417d-9925-4b07-886c-5db36502d55c
+    context_mapping:
+      node: node
+    bundles:
+      change_request: change_request
+selection_logic: and
+weight: -5
+relationships: {  }

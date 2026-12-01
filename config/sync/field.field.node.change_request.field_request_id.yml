@@ -1,0 +1,19 @@
+uuid: 2486f2a4-52c2-49cb-a08a-85bb366ac93c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_request_id
+    - node.type.change_request
+id: node.change_request.field_request_id
+field_name: field_request_id
+entity_type: node
+bundle: change_request
+label: 'Request ID'
+description: 'The Change Request ID. This should start with RFC and the two digit date. '
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

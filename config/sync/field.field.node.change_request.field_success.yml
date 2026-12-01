@@ -1,0 +1,23 @@
+uuid: 3fbb0a04-5707-4678-aaf6-845d327e7b74
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_success
+    - node.type.change_request
+  module:
+    - options
+id: node.change_request.field_success
+field_name: field_success
+entity_type: node
+bundle: change_request
+label: Success
+description: 'Success/failure status of the change request.'
+required: true
+translatable: false
+default_value:
+  -
+    value: Pending
+default_value_callback: ''
+settings: {  }
+field_type: list_string

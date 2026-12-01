@@ -1,0 +1,19 @@
+uuid: dad907ce-bfb3-4e0b-80c0-0c5d86b51841
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_post_release_issues
+    - node.type.change_request
+id: node.change_request.field_post_release_issues
+field_name: field_post_release_issues
+entity_type: node
+bundle: change_request
+label: 'Were there any post-release issues for clients? If so, what were they?'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

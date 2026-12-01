@@ -1,0 +1,19 @@
+uuid: 3814911b-4522-4634-b15d-797004d43b5c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_outage_gap
+    - node.type.change_request
+id: node.change_request.field_outage_gap
+field_name: field_outage_gap
+entity_type: node
+bundle: change_request
+label: 'If yes, please identify the impact of the outage window'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

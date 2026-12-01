@@ -1,0 +1,39 @@
+@use '../abstracts' as *;
+
+.search-block-form {
+  display: flex;
+  justify-content: right;
+  margin: 4rem 0 1rem 0;
+}
+
+form {
+  &#search-block-form {
+    display: flex;
+  }
+
+  &.search-form,
+  &#search-block-form {
+    .form-wrapper {
+      display: flex;
+    }
+
+    .form-search,
+    .form-submit {
+      height: 2rem;
+      margin: 0;
+    }
+
+    .form-search {
+      border-radius: $radius-md 0 0 $radius-md;
+    }
+
+    .form-submit {
+      border-radius: 0 $radius-md $radius-md 0;
+      width: auto;
+
+      &:hover {
+        top: 0;
+      }
+    }
+  }
+}

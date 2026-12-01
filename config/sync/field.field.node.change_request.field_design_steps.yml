@@ -1,0 +1,19 @@
+uuid: e22dfa75-b88e-497b-bdd1-3e2d80616167
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_design_steps
+    - node.type.change_request
+id: node.change_request.field_design_steps
+field_name: field_design_steps
+entity_type: node
+bundle: change_request
+label: 'Design Steps'
+description: 'Outline the steps used to design the change.'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

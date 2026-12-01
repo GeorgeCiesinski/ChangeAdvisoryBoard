@@ -1,0 +1,37 @@
+uuid: d4d45c30-36ef-4901-a2cb-6cd2a071fdac
+langcode: en
+status: true
+dependencies:
+  module:
+    - field_permissions
+    - node
+    - options
+third_party_settings:
+  field_permissions:
+    permission_type: custom
+id: node.field_digital_solutions
+field_name: field_digital_solutions
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: associate_director_emerging_technologies
+      label: 'Associate Director, Platform Engineering'
+    -
+      value: associate_director_infrastructure_operations
+      label: 'Associate Director, Infrastructure'
+    -
+      value: delegate
+      label: Delegate
+    -
+      value: not_yet_voted
+      label: 'Not Yet Voted'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

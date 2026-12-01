@@ -1,0 +1,23 @@
+uuid: d196d94b-0926-49d4-9c6b-f342f9d02104
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_it_security
+    - node.type.change_request
+  module:
+    - options
+id: node.change_request.field_it_security
+field_name: field_it_security
+entity_type: node
+bundle: change_request
+label: 'IT Security (One Vote)'
+description: ''
+required: true
+translatable: false
+default_value:
+  -
+    value: not_yet_voted
+default_value_callback: ''
+settings: {  }
+field_type: list_string

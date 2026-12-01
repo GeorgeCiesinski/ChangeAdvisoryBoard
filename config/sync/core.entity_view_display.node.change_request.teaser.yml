@@ -1,0 +1,134 @@
+uuid: d0f9394e-7c8c-4635-84bf-c06b25ce32be
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.change_request.field_advisors
+    - field.field.node.change_request.field_advisors_vetted
+    - field.field.node.change_request.field_affected_services
+    - field.field.node.change_request.field_backout_plan
+    - field.field.node.change_request.field_backout_trigger
+    - field.field.node.change_request.field_board_outcome
+    - field.field.node.change_request.field_cab_approval_outages
+    - field.field.node.change_request.field_chair_approval
+    - field.field.node.change_request.field_chair_notes
+    - field.field.node.change_request.field_change_category
+    - field.field.node.change_request.field_change_complexity
+    - field.field.node.change_request.field_change_executed
+    - field.field.node.change_request.field_change_familiarity
+    - field.field.node.change_request.field_change_owners
+    - field.field.node.change_request.field_change_reason
+    - field.field.node.change_request.field_change_requesters
+    - field.field.node.change_request.field_communication_recipients
+    - field.field.node.change_request.field_community_message
+    - field.field.node.change_request.field_complexity_explanation
+    - field.field.node.change_request.field_contributors
+    - field.field.node.change_request.field_date_and_time
+    - field.field.node.change_request.field_design_steps
+    - field.field.node.change_request.field_design_testing
+    - field.field.node.change_request.field_desired_result
+    - field.field.node.change_request.field_digital_solutions
+    - field.field.node.change_request.field_digital_solutions_delegate
+    - field.field.node.change_request.field_emergency_contact
+    - field.field.node.change_request.field_endorsement
+    - field.field.node.change_request.field_enterprise_applications
+    - field.field.node.change_request.field_enterprise_delegate
+    - field.field.node.change_request.field_familiarity_explanation
+    - field.field.node.change_request.field_impact_explanation
+    - field.field.node.change_request.field_impacted_areas
+    - field.field.node.change_request.field_impacted_services
+    - field.field.node.change_request.field_issues_experienced
+    - field.field.node.change_request.field_it_client_services
+    - field.field.node.change_request.field_it_security
+    - field.field.node.change_request.field_it_security_delegate
+    - field.field.node.change_request.field_itcs_delegate
+    - field.field.node.change_request.field_outage_gap
+    - field.field.node.change_request.field_outage_window
+    - field.field.node.change_request.field_pm_office_delegate
+    - field.field.node.change_request.field_post_release_issues
+    - field.field.node.change_request.field_potential_impact_of_failur
+    - field.field.node.change_request.field_production_testing
+    - field.field.node.change_request.field_project_management_office
+    - field.field.node.change_request.field_proposed_change
+    - field.field.node.change_request.field_rationale
+    - field.field.node.change_request.field_release_steps
+    - field.field.node.change_request.field_request_id
+    - field.field.node.change_request.field_required_resources
+    - field.field.node.change_request.field_senior_leadership_delegate
+    - field.field.node.change_request.field_senior_leadership_team
+    - field.field.node.change_request.field_status
+    - field.field.node.change_request.field_success
+    - field.field.node.change_request.field_support_centre_instruction
+    - field.field.node.change_request.field_urgency
+    - node.type.change_request
+  module:
+    - user
+id: node.change_request.teaser
+targetEntityType: node
+bundle: change_request
+mode: teaser
+content:
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_advisors: true
+  field_advisors_vetted: true
+  field_affected_services: true
+  field_backout_plan: true
+  field_backout_trigger: true
+  field_board_outcome: true
+  field_cab_approval_outages: true
+  field_chair_approval: true
+  field_chair_notes: true
+  field_change_category: true
+  field_change_complexity: true
+  field_change_executed: true
+  field_change_familiarity: true
+  field_change_owners: true
+  field_change_reason: true
+  field_change_requesters: true
+  field_communication_recipients: true
+  field_community_message: true
+  field_complexity_explanation: true
+  field_contributors: true
+  field_date_and_time: true
+  field_design_steps: true
+  field_design_testing: true
+  field_desired_result: true
+  field_digital_solutions: true
+  field_digital_solutions_delegate: true
+  field_emergency_contact: true
+  field_endorsement: true
+  field_enterprise_applications: true
+  field_enterprise_delegate: true
+  field_familiarity_explanation: true
+  field_impact_explanation: true
+  field_impacted_areas: true
+  field_impacted_services: true
+  field_issues_experienced: true
+  field_it_client_services: true
+  field_it_security: true
+  field_it_security_delegate: true
+  field_itcs_delegate: true
+  field_outage_gap: true
+  field_outage_window: true
+  field_pm_office_delegate: true
+  field_post_release_issues: true
+  field_potential_impact_of_failur: true
+  field_production_testing: true
+  field_project_management_office: true
+  field_proposed_change: true
+  field_rationale: true
+  field_release_steps: true
+  field_request_id: true
+  field_required_resources: true
+  field_senior_leadership_delegate: true
+  field_senior_leadership_team: true
+  field_status: true
+  field_success: true
+  field_support_centre_instruction: true
+  field_urgency: true

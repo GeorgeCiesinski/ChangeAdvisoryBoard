@@ -1,0 +1,38 @@
+uuid: 84f25354-46ad-4ead-9da8-6b83ebb8f593
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.change_requests
+  module:
+    - system
+    - user
+    - views
+  theme:
+    - its
+id: its_views_block__change_requests_block_2
+theme: its
+region: content
+weight: -3
+provider: null
+plugin: 'views_block:change_requests-block_2'
+settings:
+  id: 'views_block:change_requests-block_2'
+  label: ''
+  label_display: visible
+  provider: views
+  context_mapping: {  }
+  views_label: ''
+  items_per_page: none
+visibility:
+  user_role:
+    id: user_role
+    negate: false
+    context_mapping:
+      user: '@user.current_user_context:current_user'
+    roles:
+      requester: requester
+  request_path:
+    id: request_path
+    negate: false
+    pages: '<front>'

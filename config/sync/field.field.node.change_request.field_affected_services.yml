@@ -1,0 +1,19 @@
+uuid: fc402859-1c63-4594-a93c-35698e845ee3
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_affected_services
+    - node.type.change_request
+id: node.change_request.field_affected_services
+field_name: field_affected_services
+entity_type: node
+bundle: change_request
+label: 'Affected Services/Client impact'
+description: 'List any affected technical services or client impact during the release.'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

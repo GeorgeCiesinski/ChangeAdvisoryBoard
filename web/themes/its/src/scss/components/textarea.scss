@@ -1,0 +1,20 @@
+/**
+ * Styles resizable textarea
+ */
+
+@use '../abstracts' as *;
+
+.form-textarea-wrapper {
+  width: 100%;
+
+  textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    border: 1px solid $primary-blue-500;
+    border-radius: $radius-md;
+    padding: 0.5rem;
+    overflow-x: scroll;
+  }
+}

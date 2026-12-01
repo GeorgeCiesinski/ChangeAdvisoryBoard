@@ -1,0 +1,29 @@
+uuid: 783463b6-8db8-48e5-b456-7583aa81fa48
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.duplicate_of_statistics
+  module:
+    - system
+    - views
+  theme:
+    - its
+id: its_views_block__duplicate_of_statistics_block_1
+theme: its
+region: content
+weight: -6
+provider: null
+plugin: 'views_block:duplicate_of_statistics-block_1'
+settings:
+  id: 'views_block:duplicate_of_statistics-block_1'
+  label: ''
+  label_display: visible
+  provider: views
+  views_label: ''
+  items_per_page: none
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '<front>'

@@ -1,0 +1,74 @@
+/**
+ * Styles Change Request Custom Fields
+ *
+ */
+
+@use '../abstracts' as *;
+
+td.views-field-field-request {
+  white-space: nowrap;
+}
+
+td.views-field-field-success {
+  padding-left: 1rem;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.success-pending,
+.success-unsuccessful,
+.success-partial,
+.success-successful {
+  color: white;
+  font-weight: bold;
+  margin: 0.25rem 0;
+
+  &::before {
+    content: '';
+    box-sizing: border-box;
+    display: inline-block;
+    width: 1rem;
+    height: 1rem;
+    -moz-border-radius: 0.5rem;
+    -webkit-border-radius: 0.5rem;
+    border-radius: 0.5rem;
+    vertical-align: -0.1rem;
+    margin-right: 0.25rem;
+  }
+}
+
+.success-pending {
+  color: $primary-yellow-500;
+
+  &::before {
+    background-color: $primary-yellow-500;
+    border: 1px solid $primary-yellow-600;
+  }
+}
+
+.success-unsuccessful {
+  color: $red;
+
+  &::before {
+    background-color: $red;
+    border: 1px solid $red-darker;
+  }
+}
+
+.success-partial {
+  color: $blue;
+
+  &::before {
+    background-color: $blue;
+    border: 1px solid $blue-darker;
+  }
+}
+
+.success-successful {
+  color: $green;
+
+  &::before {
+    background-color: $green;
+    border: 1px solid $green-darker;
+  }
+}

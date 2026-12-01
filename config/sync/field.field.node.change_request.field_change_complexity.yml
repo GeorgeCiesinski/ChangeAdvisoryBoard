@@ -1,0 +1,21 @@
+uuid: f4fd04e6-f604-4403-bcc4-648b9d08e987
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_change_complexity
+    - node.type.change_request
+  module:
+    - options
+id: node.change_request.field_change_complexity
+field_name: field_change_complexity
+entity_type: node
+bundle: change_request
+label: 'Change Complexity'
+description: 'Overall complexity of the change. Choose the number that best represents your response, with 1 being low complexity and 5 being high complexity.'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

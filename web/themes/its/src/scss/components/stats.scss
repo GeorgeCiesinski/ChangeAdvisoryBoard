@@ -1,0 +1,39 @@
+@use '../abstracts' as *;
+
+.success-chart {
+  overflow-x: scroll;
+  overflow-y: hidden;
+
+  > .view-content {
+    border: 1px solid $primary-blue-200;
+    border-radius: $radius-sm;
+    margin-bottom: 1rem;
+    // width: fit-content;
+    min-width: 881px;
+  }
+}
+
+.urgency-chart,
+.outcome-chart {
+  flex: 1;
+  border: 1px solid $primary-blue-200;
+  border-radius: $radius-sm;
+}
+
+.attachment-after {
+  min-width: 881px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+
+  .views-element-container {
+    flex: 1;
+  }
+}
+
+@include breakpoint(md) {
+  .success-chart {
+    overflow-x: hidden;
+    overflow-y: hidden;
+  }
+}

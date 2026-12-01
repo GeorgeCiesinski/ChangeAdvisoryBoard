@@ -1,0 +1,8 @@
+uuid: ea9b1263-2a24-44ca-b773-0f0b275e5015
+langcode: en
+status: true
+dependencies: {  }
+id: two_digit_year
+label: 'Two digit year'
+locked: false
+pattern: 'y'

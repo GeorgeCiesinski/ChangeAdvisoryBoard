@@ -1,0 +1,21 @@
+uuid: 624edf2a-7c43-4319-8e9b-3e765839bfe4
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_change_reason
+    - node.type.change_request
+  module:
+    - options
+id: node.change_request.field_change_reason
+field_name: field_change_reason
+entity_type: node
+bundle: change_request
+label: 'Change Reason'
+description: 'Select the Change Request category.'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

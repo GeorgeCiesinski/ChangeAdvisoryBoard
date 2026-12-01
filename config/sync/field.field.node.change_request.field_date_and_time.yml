@@ -1,0 +1,21 @@
+uuid: 0b98ee0d-13b4-4243-b1a8-86bf4de6371f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_date_and_time
+    - node.type.change_request
+  module:
+    - datetime_range
+id: node.change_request.field_date_and_time
+field_name: field_date_and_time
+entity_type: node
+bundle: change_request
+label: 'Date and Time'
+description: '<strong>Attention:</strong> Changes should NOT be scheduled during business hours or during critical times of the year (registration, startup, exams, etc.) unless absolutely necessary, which may require approval from the Chief Information Officer.'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: daterange

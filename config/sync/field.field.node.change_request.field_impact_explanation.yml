@@ -1,0 +1,19 @@
+uuid: 2f59a981-0153-4a5e-8cd6-c60947b87b48
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_impact_explanation
+    - node.type.change_request
+id: node.change_request.field_impact_explanation
+field_name: field_impact_explanation
+entity_type: node
+bundle: change_request
+label: 'Potential Impact Explanation'
+description: 'Explanation for Potential Impact if change is unsuccessful.'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

@@ -1,0 +1,23 @@
+uuid: b3c60336-ebcb-43f5-97c5-8e9c5cc5b3c1
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_project_management_office
+    - node.type.change_request
+  module:
+    - options
+id: node.change_request.field_project_management_office
+field_name: field_project_management_office
+entity_type: node
+bundle: change_request
+label: 'Project Management Office (One Vote)'
+description: ''
+required: true
+translatable: false
+default_value:
+  -
+    value: not_yet_voted
+default_value_callback: ''
+settings: {  }
+field_type: list_string

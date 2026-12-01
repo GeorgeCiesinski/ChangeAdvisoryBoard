@@ -1,0 +1,21 @@
+uuid: c05669b4-9533-4c00-b597-bfa3821565f4
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_change_familiarity
+    - node.type.change_request
+  module:
+    - options
+id: node.change_request.field_change_familiarity
+field_name: field_change_familiarity
+entity_type: node
+bundle: change_request
+label: 'Change Familiarity'
+description: 'Familiarity of the change. Choose the number that best represents your response, with 1 being low familiarity and 5 being high familiarity with the change process.'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

@@ -1,0 +1,95 @@
+/**
+ * Styles the padding for main content elements
+ */
+
+@use '../abstracts' as *;
+
+// XS - Unknown small size so should have a set margin
+.region-content {
+  margin: 0.25rem $content-xs;
+}
+
+.region-breadcrumb,
+.region-highlighted {
+  margin: 1rem $content-xs 0 $content-xs;
+}
+
+// SM
+@include breakpoint(sm) {
+  .region-content {
+    width: 46rem;
+    margin: 0.25rem auto;
+  }
+}
+
+@include breakpoint(sm) {
+  .region-breadcrumb,
+  .region-highlighted {
+    width: 46rem;
+    margin: 1rem auto 0 auto;
+  }
+}
+
+// MD
+@include breakpoint(md) {
+  .region-content {
+    width: 58rem;
+    margin: 0.25rem auto;
+  }
+}
+
+@include breakpoint(md) {
+  .region-breadcrumb,
+  .region-highlighted {
+    width: 58rem;
+    margin: 1rem auto 0 auto;
+  }
+}
+
+// LG
+@include breakpoint(lg) {
+  .region-content {
+    width: 70rem;
+    margin: 0.25rem auto;
+  }
+}
+
+@include breakpoint(lg) {
+  .region-breadcrumb,
+  .region-highlighted {
+    width: 70rem;
+    margin: 1rem auto 0 auto;
+  }
+}
+
+// XL
+@include breakpoint(xl) {
+  .region-content {
+    width: 100rem;
+    margin: 0.25rem auto;
+  }
+}
+
+@include breakpoint(xl) {
+  .region-breadcrumb,
+  .region-highlighted {
+    width: 100rem;
+    margin: 1rem auto 0 auto;
+  }
+}
+
+// XXL
+@include breakpoint(xxl) {
+  .region-content {
+    width: 120rem;
+    margin: 0.25rem auto;
+  }
+}
+
+@include breakpoint(xxl) {
+  .region-breadcrumb,
+  .region-highlighted {
+    width: 120rem;
+    margin: 1rem auto 0 auto;
+  }
+}

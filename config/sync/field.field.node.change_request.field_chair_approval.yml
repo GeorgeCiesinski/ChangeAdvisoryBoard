@@ -1,0 +1,23 @@
+uuid: c8be3bc0-ea96-4359-ba23-8f40282c6455
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_chair_approval
+    - node.type.change_request
+  module:
+    - options
+id: node.change_request.field_chair_approval
+field_name: field_chair_approval
+entity_type: node
+bundle: change_request
+label: 'Chair Approval'
+description: 'Change Advisory Board Chair decision.'
+required: true
+translatable: false
+default_value:
+  -
+    value: 'Under Review'
+default_value_callback: ''
+settings: {  }
+field_type: list_string

@@ -1,0 +1,20 @@
+uuid: 3a245be3-2b39-46e8-92f8-3d527550ae6b
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - taxonomy
+id: node.field_emergency_contact
+field_name: field_emergency_contact
+entity_type: node
+type: entity_reference
+settings:
+  target_type: taxonomy_term
+module: core
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

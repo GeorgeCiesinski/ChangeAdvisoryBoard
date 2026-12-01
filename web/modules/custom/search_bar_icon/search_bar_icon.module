@@ -1,0 +1,10 @@
+<?php
+use Drupal\Core\Render\Markup;
+
+function search_bar_icon_form_search_block_form_alter(&$form, &$form_state) {
+  // Set a placeholder for the search input
+  $form['keys']['#attributes']['placeholder'][] = t('Search');
+
+  // Add a class to the submit button
+  $form['actions']['submit']['#attributes']['class'][] = 'material-symbols-rounded';
+}

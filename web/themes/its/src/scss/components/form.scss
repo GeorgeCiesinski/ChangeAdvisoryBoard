@@ -1,0 +1,12 @@
+/**
+ * Styles form elements
+ */
+
+@use '../abstracts' as *;
+
+form {
+  label {
+    display: block;
+    margin: 0.25rem 0;
+  }
+}

@@ -1,0 +1,19 @@
+uuid: 7ffb7531-c65a-49d3-9183-9aa80fcdf940
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_change_executed
+    - node.type.change_request
+id: node.change_request.field_change_executed
+field_name: field_change_executed
+entity_type: node
+bundle: change_request
+label: 'How well was the change executed?'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

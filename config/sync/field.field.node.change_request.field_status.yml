@@ -1,0 +1,23 @@
+uuid: fa3e5522-f7b5-46a0-a2ec-3b64ccb23864
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_status
+    - node.type.change_request
+  module:
+    - options
+id: node.change_request.field_status
+field_name: field_status
+entity_type: node
+bundle: change_request
+label: Status
+description: "<ul>\r\n<li>Submitted: RFC has been received by Change Manager.</li>\r\n<li>Cancelled: RFC has been cancelled.</li>\r\n<li>Pending: RFC is with requester for more information/action.</li>\r\n<li>In Progress: RFC has been approved by CAB and is in progress.</li>\r\n<li>Completed: Changes RFC covered have been completed.</li>\r\n<li>Closed: Completed RFC has been reviewed by CAB.</li>\r\n</ul>"
+required: true
+translatable: false
+default_value:
+  -
+    value: Pending
+default_value_callback: ''
+settings: {  }
+field_type: list_string

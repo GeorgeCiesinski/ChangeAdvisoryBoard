@@ -1,0 +1,23 @@
+uuid: 8ab4723a-46e0-4575-8303-7cfb2e14616e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_enterprise_applications
+    - node.type.change_request
+  module:
+    - options
+id: node.change_request.field_enterprise_applications
+field_name: field_enterprise_applications
+entity_type: node
+bundle: change_request
+label: 'Applications (One Vote)'
+description: ''
+required: true
+translatable: false
+default_value:
+  -
+    value: not_yet_voted
+default_value_callback: ''
+settings: {  }
+field_type: list_string

@@ -1,0 +1,11 @@
+uuid: b0c31fe7-9b8c-427c-aea7-5af0b6cdf806
+langcode: en
+status: true
+dependencies:
+  module:
+    - media
+id: media.remote_video
+label: 'Remote Video'
+description: ''
+targetEntityType: media
+cache: true

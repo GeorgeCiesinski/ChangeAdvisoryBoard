@@ -1,0 +1,33 @@
+/**
+ * Styles Field labels
+ */
+
+.field__label {
+  font-weight: bold;
+  margin-bottom: 0.25rem;
+}
+
+.field--label-inline {
+  .field__label,
+  .field__items {
+    float: left; /* LTR */
+  }
+
+  .field__label,
+  > .field__item,
+  .field__items {
+    padding-right: 0.5em;
+  }
+
+  .field__label::after {
+    content: ':';
+  }
+}
+
+[dir='rtl'] .field--label-inline {
+  .field__label,
+  .field__items {
+    padding-right: 0;
+    padding-left: 0.5em;
+  }
+}

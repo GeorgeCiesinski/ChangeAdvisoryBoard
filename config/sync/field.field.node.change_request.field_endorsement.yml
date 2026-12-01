@@ -1,0 +1,21 @@
+uuid: c16149f2-ab1f-48e8-ad26-1c8f4507fddf
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_endorsement
+    - node.type.change_request
+  module:
+    - options
+id: node.change_request.field_endorsement
+field_name: field_endorsement
+entity_type: node
+bundle: change_request
+label: Endorsement
+description: 'Manager/director endorsement of change request.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

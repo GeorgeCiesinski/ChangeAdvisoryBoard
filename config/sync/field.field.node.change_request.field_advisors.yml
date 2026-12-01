@@ -1,0 +1,29 @@
+uuid: 9a1d4849-c033-4989-8a82-e685a1ec761b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_advisors
+    - node.type.change_request
+    - taxonomy.vocabulary.advisors
+id: node.change_request.field_advisors
+field_name: field_advisors
+entity_type: node
+bundle: change_request
+label: Advisor(s)
+description: 'First and Last name(s) of Advisor(s) consulted for the design. Separate each person with a comma. '
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      advisors: advisors
+    sort:
+      field: name
+      direction: asc
+    auto_create: true
+    auto_create_bundle: ''
+field_type: entity_reference

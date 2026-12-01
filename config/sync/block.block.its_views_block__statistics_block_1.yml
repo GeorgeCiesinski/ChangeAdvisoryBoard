@@ -1,0 +1,38 @@
+uuid: 6074d588-901b-480f-9de7-7b66c98692cd
+langcode: en
+status: false
+dependencies:
+  config:
+    - views.view.statistics
+  module:
+    - system
+    - user
+    - views
+  theme:
+    - its
+id: its_views_block__statistics_block_1
+theme: its
+region: content
+weight: -7
+provider: null
+plugin: 'views_block:statistics-block_1'
+settings:
+  id: 'views_block:statistics-block_1'
+  label: ''
+  label_display: visible
+  provider: views
+  views_label: ''
+  items_per_page: none
+visibility:
+  user_role:
+    id: user_role
+    negate: false
+    context_mapping:
+      user: '@user.current_user_context:current_user'
+    roles:
+      administrator: administrator
+      chair: chair
+  request_path:
+    id: request_path
+    negate: false
+    pages: '<front>'

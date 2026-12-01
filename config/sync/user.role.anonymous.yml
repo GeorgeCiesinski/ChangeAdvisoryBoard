@@ -1,0 +1,76 @@
+uuid: c7d26ec4-95bc-4d58-9ab3-db5b2715710d
+langcode: en
+status: true
+dependencies:
+  config:
+    - filter.format.restricted_html
+    - node.type.change_request
+  module:
+    - comment
+    - contact
+    - field_permissions
+    - filter
+    - media
+    - node
+    - search
+    - system
+_core:
+  default_config_hash: 6WavjUYXIegP9AAg2zXGx54MWIVoomC3SZhNiqe-Dyk
+id: anonymous
+label: 'Anonymous user'
+weight: 0
+is_admin: false
+permissions:
+  - 'access comments'
+  - 'access content'
+  - 'access site-wide contact form'
+  - 'search content'
+  - 'use text format restricted_html'
+  - 'view change_request revisions'
+  - 'view field_board_outcome'
+  - 'view field_chair_approval'
+  - 'view field_chair_notes'
+  - 'view field_change_executed'
+  - 'view field_desired_result'
+  - 'view field_digital_solutions'
+  - 'view field_digital_solutions_delegate'
+  - 'view field_endorsement'
+  - 'view field_enterprise_applications'
+  - 'view field_enterprise_delegate'
+  - 'view field_issues_experienced'
+  - 'view field_it_client_services'
+  - 'view field_it_security'
+  - 'view field_it_security_delegate'
+  - 'view field_itcs_delegate'
+  - 'view field_pm_office_delegate'
+  - 'view field_post_release_issues'
+  - 'view field_project_management_office'
+  - 'view field_request_id'
+  - 'view field_senior_leadership_delegate'
+  - 'view field_senior_leadership_team'
+  - 'view field_status'
+  - 'view field_success'
+  - 'view media'
+  - 'view own field_board_outcome'
+  - 'view own field_chair_approval'
+  - 'view own field_chair_notes'
+  - 'view own field_change_executed'
+  - 'view own field_desired_result'
+  - 'view own field_digital_solutions'
+  - 'view own field_digital_solutions_delegate'
+  - 'view own field_endorsement'
+  - 'view own field_enterprise_applications'
+  - 'view own field_enterprise_delegate'
+  - 'view own field_issues_experienced'
+  - 'view own field_it_client_services'
+  - 'view own field_it_security'
+  - 'view own field_it_security_delegate'
+  - 'view own field_itcs_delegate'
+  - 'view own field_pm_office_delegate'
+  - 'view own field_post_release_issues'
+  - 'view own field_project_management_office'
+  - 'view own field_request_id'
+  - 'view own field_senior_leadership_delegate'
+  - 'view own field_senior_leadership_team'
+  - 'view own field_status'
+  - 'view own field_success'

@@ -1,0 +1,22 @@
+uuid: b351c6cc-c309-4053-b4e7-e2b869712675
+langcode: en
+status: true
+dependencies:
+  theme:
+    - its
+_core:
+  default_config_hash: nGE3EoPQQaQCuqTUtZgw0-KIzmrqdKDzdNQf2JyPUt4
+id: its_primary_local_tasks
+theme: its
+region: content
+weight: -2
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: 'Primary tabs'
+  label_display: '0'
+  provider: core
+  primary: true
+  secondary: false
+visibility: {  }

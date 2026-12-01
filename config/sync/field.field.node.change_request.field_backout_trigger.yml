@@ -1,0 +1,19 @@
+uuid: 8732ca34-d19d-42cc-9863-d783bc64c3f5
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_backout_trigger
+    - node.type.change_request
+id: node.change_request.field_backout_trigger
+field_name: field_backout_trigger
+entity_type: node
+bundle: change_request
+label: 'Backout Trigger'
+description: 'What would trigger the backout plan? Who (first & last name) will make the decision?'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

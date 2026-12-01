@@ -1,0 +1,23 @@
+uuid: a4f59b62-10ed-4127-b95b-ae0ec625ea27
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_board_outcome
+    - node.type.change_request
+  module:
+    - options
+id: node.change_request.field_board_outcome
+field_name: field_board_outcome
+entity_type: node
+bundle: change_request
+label: 'Board Outcome'
+description: 'Change Advisory Board decision.'
+required: true
+translatable: false
+default_value:
+  -
+    value: 'Under Review'
+default_value_callback: ''
+settings: {  }
+field_type: list_string

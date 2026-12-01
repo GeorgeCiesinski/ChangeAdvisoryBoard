@@ -1,0 +1,19 @@
+uuid: 77394f5d-4134-4ff1-a015-04c6961f0af1
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_required_resources
+    - node.type.change_request
+id: node.change_request.field_required_resources
+field_name: field_required_resources
+entity_type: node
+bundle: change_request
+label: 'Required Resources'
+description: 'List all resources (including people) required to release the change.'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

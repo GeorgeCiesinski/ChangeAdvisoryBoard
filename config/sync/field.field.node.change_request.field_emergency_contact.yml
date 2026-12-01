@@ -1,0 +1,29 @@
+uuid: a220687e-52c7-44f6-92ba-c495ec16faf1
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_emergency_contact
+    - node.type.change_request
+    - taxonomy.vocabulary.emergency_contacts
+id: node.change_request.field_emergency_contact
+field_name: field_emergency_contact
+entity_type: node
+bundle: change_request
+label: 'Emergency Contact(s)'
+description: 'Primary Contact(s) for client-impacting issues during the change process. Separate each person with a comma.'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      emergency_contacts: emergency_contacts
+    sort:
+      field: name
+      direction: asc
+    auto_create: true
+    auto_create_bundle: ''
+field_type: entity_reference

@@ -1,0 +1,21 @@
+uuid: a95ce9ef-e41a-456d-8dc4-31aa145493bb
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_senior_leadership_team
+    - node.type.change_request
+  module:
+    - options
+id: node.change_request.field_senior_leadership_team
+field_name: field_senior_leadership_team
+entity_type: node
+bundle: change_request
+label: 'Leadership Team'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

@@ -1,0 +1,19 @@
+uuid: 5d69b613-65c1-470c-9cb2-30b13432c455
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_rationale
+    - node.type.change_request
+id: node.change_request.field_rationale
+field_name: field_rationale
+entity_type: node
+bundle: change_request
+label: Rationale
+description: 'Why is the change needed, and what is the impact of NOT implementing the change?'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

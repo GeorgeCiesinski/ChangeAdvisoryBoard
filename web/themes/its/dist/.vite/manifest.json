@@ -1,0 +1,62 @@
+{
+  "fonts/roboto-mono-v23-latin-regular.woff2": {
+    "file": "assets/roboto-mono-v23-latin-regular-C_5wUCW5.woff2",
+    "src": "fonts/roboto-mono-v23-latin-regular.woff2"
+  },
+  "src/js/global.js": {
+    "file": "assets/global-js-BVd8T5kt.js",
+    "name": "global-js",
+    "src": "src/js/global.js",
+    "isEntry": true
+  },
+  "src/scss/components/dialog.scss": {
+    "file": "assets/dialog-rp53Zxsl.css",
+    "src": "src/scss/components/dialog.scss",
+    "isEntry": true
+  },
+  "src/scss/components/dropbutton.scss": {
+    "file": "assets/dropbutton-CbfvpuEv.css",
+    "src": "src/scss/components/dropbutton.scss",
+    "isEntry": true
+  },
+  "src/scss/components/file.scss": {
+    "file": "assets/file-B9ExzjzC.css",
+    "src": "src/scss/components/file.scss",
+    "isEntry": true
+  },
+  "src/scss/components/image-widget.scss": {
+    "file": "assets/image-widget-BNUChD9u.css",
+    "src": "src/scss/components/image-widget.scss",
+    "isEntry": true
+  },
+  "src/scss/components/indented.scss": {
+    "file": "assets/indented-DgjeqqI2.css",
+    "src": "src/scss/components/indented.scss",
+    "isEntry": true
+  },
+  "src/scss/components/node.scss": {
+    "file": "assets/node-DTGCIMNf.css",
+    "src": "src/scss/components/node.scss",
+    "isEntry": true
+  },
+  "src/scss/components/progress.scss": {
+    "file": "assets/progress-DWggE9LW.css",
+    "src": "src/scss/components/progress.scss",
+    "isEntry": true
+  },
+  "src/scss/components/search-results.scss": {
+    "file": "assets/search-results-DhEdV51F.css",
+    "src": "src/scss/components/search-results.scss",
+    "isEntry": true
+  },
+  "src/scss/components/user.scss": {
+    "file": "assets/user-CL_elk8c.css",
+    "src": "src/scss/components/user.scss",
+    "isEntry": true
+  },
+  "src/scss/global.scss": {
+    "file": "assets/global-lTCQ88GG.css",
+    "src": "src/scss/global.scss",
+    "isEntry": true
+  }
+}

@@ -1,0 +1,25 @@
+uuid: 3af38a86-18a0-4068-819c-4675882ecfe6
+langcode: en
+status: true
+dependencies:
+  module:
+    - taxonomy
+id: change_owner_iterator
+label: 'Taxonomy Alias Generator'
+type: 'canonical_entities:taxonomy_term'
+pattern: '/[term:vocabulary]/[term:name]'
+selection_criteria:
+  131844e6-2ace-4632-97c2-3ecca4d694cd:
+    id: 'entity_bundle:taxonomy_term'
+    negate: false
+    uuid: 131844e6-2ace-4632-97c2-3ecca4d694cd
+    context_mapping:
+      taxonomy_term: taxonomy_term
+    bundles:
+      advisors: advisors
+      change_owners: change_owners
+      change_requesters: change_requesters
+      contributors: contributors
+selection_logic: and
+weight: -5
+relationships: {  }

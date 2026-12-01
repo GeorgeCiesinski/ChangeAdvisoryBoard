@@ -1,0 +1,19 @@
+uuid: e46d3eb7-3ae2-4bc0-b9c7-3f6133f67af8
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_desired_result
+    - node.type.change_request
+id: node.change_request.field_desired_result
+field_name: field_desired_result
+entity_type: node
+bundle: change_request
+label: 'Did the change achieve the desired result?'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

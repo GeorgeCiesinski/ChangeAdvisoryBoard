@@ -1,0 +1,29 @@
+uuid: bbbabfc0-4bed-4fe3-bb62-3bb47754270e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_change_owners
+    - node.type.change_request
+    - taxonomy.vocabulary.change_owners
+id: node.change_request.field_change_owners
+field_name: field_change_owners
+entity_type: node
+bundle: change_request
+label: 'Change Owner(s)'
+description: 'First and Last name(s) of Change Owner(s). Separate each person with a comma. '
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      change_owners: change_owners
+    sort:
+      field: name
+      direction: asc
+    auto_create: true
+    auto_create_bundle: ''
+field_type: entity_reference

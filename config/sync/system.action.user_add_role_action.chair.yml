@@ -1,0 +1,14 @@
+uuid: 47dd63ab-527b-4f60-95f2-0cb8ce37a222
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.chair
+  module:
+    - user
+id: user_add_role_action.chair
+label: 'Add the chair role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: chair

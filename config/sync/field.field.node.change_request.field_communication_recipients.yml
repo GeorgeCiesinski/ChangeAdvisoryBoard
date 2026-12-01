@@ -1,0 +1,19 @@
+uuid: 370c771e-780b-4fea-bccf-7b5afb3d8649
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_communication_recipients
+    - node.type.change_request
+id: node.change_request.field_communication_recipients
+field_name: field_communication_recipients
+entity_type: node
+bundle: change_request
+label: 'Communication Recipients'
+description: 'Who will you send specialized communications to?'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

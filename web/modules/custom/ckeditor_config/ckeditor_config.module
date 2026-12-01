@@ -1,0 +1,22 @@
+<?php
+
+/**
+ * @file
+ * This file loads custom configurations into core ckeditor.
+ */
+
+use Drupal\ckeditor5\Plugin\CKEditor5PluginDefinition;
+
+/**
+ * Implements hook_ckeditor5_plugin_info_alter().
+ */
+function ckeditor_config_ckeditor5_plugin_info_alter(array &$plugin_definitions) {
+  if (isset($plugin_definitions['ckeditor5_table'])) {
+    $table_plugin_definition = $plugin_definitions['ckeditor5_table']->toArray();
+    $table_plugin_definition['ckeditor5']['config']['table']['defaultHeadings'] = [
+      'rows' => 1,
+      'columns' => 0,
+    ];
+    $plugin_definitions['ckeditor5_table'] = new CKEditor5PluginDefinition($table_plugin_definition);
+  }
+}

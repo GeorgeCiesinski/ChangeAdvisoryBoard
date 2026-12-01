@@ -1,0 +1,23 @@
+uuid: df34b2b3-68c3-4494-8778-1dc83f2a7858
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_cab_approval_outages
+    - node.type.change_request
+id: node.change_request.field_cab_approval_outages
+field_name: field_cab_approval_outages
+entity_type: node
+bundle: change_request
+label: 'Will this CAB approval result in any outages'
+description: ''
+required: true
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'Yes'
+  off_label: 'No'
+field_type: boolean

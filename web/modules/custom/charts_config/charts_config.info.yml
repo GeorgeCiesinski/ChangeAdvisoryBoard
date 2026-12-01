@@ -1,0 +1,5 @@
+name: 'charts_config'
+type: module
+core_version_requirement: ^10
+description: 'Alters charts font configuration.'
+package: 'ITS'

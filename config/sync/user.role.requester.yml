@@ -1,0 +1,59 @@
+uuid: 93a5efd6-7ca1-47c7-afb8-186a7559188c
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.change_request
+  module:
+    - field_permissions
+    - node
+id: requester
+label: Requester
+weight: 5
+is_admin: null
+permissions:
+  - 'create change_request content'
+  - 'edit own change_request content'
+  - 'view field_board_outcome'
+  - 'view field_chair_approval'
+  - 'view field_change_executed'
+  - 'view field_desired_result'
+  - 'view field_digital_solutions'
+  - 'view field_digital_solutions_delegate'
+  - 'view field_enterprise_applications'
+  - 'view field_enterprise_delegate'
+  - 'view field_issues_experienced'
+  - 'view field_it_client_services'
+  - 'view field_it_security'
+  - 'view field_it_security_delegate'
+  - 'view field_itcs_delegate'
+  - 'view field_pm_office_delegate'
+  - 'view field_post_release_issues'
+  - 'view field_project_management_office'
+  - 'view field_request_id'
+  - 'view field_senior_leadership_delegate'
+  - 'view field_senior_leadership_team'
+  - 'view field_status'
+  - 'view field_success'
+  - 'view own field_board_outcome'
+  - 'view own field_chair_approval'
+  - 'view own field_change_executed'
+  - 'view own field_desired_result'
+  - 'view own field_digital_solutions'
+  - 'view own field_digital_solutions_delegate'
+  - 'view own field_endorsement'
+  - 'view own field_enterprise_applications'
+  - 'view own field_enterprise_delegate'
+  - 'view own field_issues_experienced'
+  - 'view own field_it_client_services'
+  - 'view own field_it_security'
+  - 'view own field_it_security_delegate'
+  - 'view own field_itcs_delegate'
+  - 'view own field_pm_office_delegate'
+  - 'view own field_post_release_issues'
+  - 'view own field_project_management_office'
+  - 'view own field_request_id'
+  - 'view own field_senior_leadership_delegate'
+  - 'view own field_senior_leadership_team'
+  - 'view own field_status'
+  - 'view own field_success'

@@ -1,0 +1,20 @@
+uuid: 1cae1da7-fcda-4ad2-926a-5b014f79e849
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - taxonomy
+id: node.field_change_requesters
+field_name: field_change_requesters
+entity_type: node
+type: entity_reference
+settings:
+  target_type: taxonomy_term
+module: core
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

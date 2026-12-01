@@ -1,0 +1,28 @@
+uuid: f2f052b7-3f7d-46a1-9109-be92ca817593
+langcode: en
+status: true
+dependencies:
+  module:
+    - search
+    - system
+  theme:
+    - its
+_core:
+  default_config_hash: imMyHD6LYci0gtXq56qr9ZKGHzbEG9uFydrN5EhKtSU
+id: its_search_form_wide
+theme: its
+region: content
+weight: -5
+provider: null
+plugin: search_form_block
+settings:
+  id: search_form_block
+  label: 'Search form (wide)'
+  label_display: '0'
+  provider: search
+  page_id: ''
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '<front>'
