@@ -1,8 +1,8 @@
 # Change Advisory Board Website
 
-A Drupal 10 sandbox backup of the Change Advisory Board (CAB) site, set up for local DDEV development and Pantheon deployment.
+A Drupal 10 demo of a Change Advisory website, inspired by my work at a post-secondary institution.
 
-**Live site:** *(set after your Pantheon sandbox exists)*
+**Live site:** https://live-changeadvisory.pantheonsite.io/
 
 ## Stack
 
@@ -17,8 +17,7 @@ A Drupal 10 sandbox backup of the Change Advisory Board (CAB) site, set up for l
 - Custom Stable 9 `its` theme with Vite HMR for local CSS/JS
 - Pantheon CI/CD from GitHub (`develop` → Test, `main` → Live)
 - Vitest unit tests and Prettier/ESLint gates on PRs and deploy
-- Outbound update/user notification emails disabled for this sandbox
-- Workplace SSO removed; users and change-request details anonymized for public demo
+- Outbound update/user notification emails disabled for this demo
 - Anonymous visitors can view the dashboard and change requests (cannot create)
 
 ## Quick start
@@ -35,10 +34,9 @@ ddev launch
 
 The site is at https://cab-website.ddev.site (or the HTTP URL shown by `ddev describe` if ports are remapped).
 
-Admin access (passwords are randomized; not `demo`):
+Admin access:
 
 ```bash
-# One-time login link (preferred)
 ddev drush uli
 ```
 
@@ -56,4 +54,3 @@ Theme build, Vite HMR, and related workflows: [Local development](docs/LOCAL-DEV
 - [Theme](docs/THEME.md) — SCSS/JS layout, breakpoints
 - [Pantheon](docs/PANTHEON.md) — environments, CI/CD, content import
 - [Backups](docs/BACKUP.md) — database and files backup steps
-- [Anonymization](docs/ANONYMIZATION.md) — SSO removal, demo users, scrubbed change requests
