@@ -7,13 +7,17 @@
     "dev": "npm run dev --prefix web/themes/its",
     "build": "npm run build --prefix web/themes/its",
     "watch": "npm run dev --prefix web/themes/its",
-    "test": "npm run test --prefix web/themes/its",
+    "test:js": "npm run test --prefix web/themes/its",
+    "test:php": "composer test:php",
+    "test": "npm run test:js && npm run test:php",
     "lint": "npm run lint --prefix web/themes/its",
     "lint:fix": "npm run lint:fix --prefix web/themes/its",
+    "lint:php": "composer lint:php",
+    "lint:php:fix": "composer lint:php:fix",
     "format": "npm run format --prefix web/themes/its",
     "format:fix": "npm run format:fix --prefix web/themes/its",
     "check": "npm run check --prefix web/themes/its",
     "check:fix": "npm run check:fix --prefix web/themes/its",
-    "validate": "npm run validate --prefix web/themes/its"
+    "validate": "npm run check && npm test && npm run lint:php"
   }
 }

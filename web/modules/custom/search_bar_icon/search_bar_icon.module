@@ -1,10 +1,16 @@
 <?php
-use Drupal\Core\Render\Markup;
 
-function search_bar_icon_form_search_block_form_alter(&$form, &$form_state) {
-  // Set a placeholder for the search input
-  $form['keys']['#attributes']['placeholder'][] = t('Search');
+/**
+ * @file
+ * Alters the search block form placeholder and submit button icon class.
+ */
 
-  // Add a class to the submit button
+use Drupal\Core\Form\FormStateInterface;
+
+/**
+ * Implements hook_form_FORM_ID_alter() for search_block_form.
+ */
+function search_bar_icon_form_search_block_form_alter(array &$form, FormStateInterface $form_state) {
+  $form['keys']['#attributes']['placeholder'] = t('Search');
   $form['actions']['submit']['#attributes']['class'][] = 'material-symbols-rounded';
 }

@@ -16,7 +16,7 @@ A Drupal 10 demo of a Change Advisory website, inspired by my work at a post-sec
 
 - Custom Stable 9 `its` theme with Vite HMR for local CSS/JS
 - Pantheon CI/CD from GitHub (`develop` → Test, `main` → Live)
-- Vitest unit tests and Prettier/ESLint gates on PRs and deploy
+- Vitest (theme JS) and PHPUnit (custom modules) tests, plus Prettier/ESLint/PHPCS gates on PRs and deploy
 - Outbound update/user notification emails disabled for this demo
 - For the purpose of this demo, Anonymous visitors are allowed to view change requests, but cannot create them
 

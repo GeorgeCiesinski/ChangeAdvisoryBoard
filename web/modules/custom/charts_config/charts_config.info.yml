@@ -1,5 +1,8 @@
 name: 'charts_config'
 type: module
 core_version_requirement: ^10
-description: 'Alters charts font configuration.'
+description: 'Alters charts font configuration and statistics date windows.'
 package: 'ITS'
+dependencies:
+  - charts:charts
+  - drupal:views

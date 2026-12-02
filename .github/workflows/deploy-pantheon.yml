@@ -27,11 +27,25 @@ jobs:
           cache: npm
           cache-dependency-path: web/themes/its/package-lock.json
 
-      - name: Install dependencies
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: gd, sqlite3, pdo_sqlite
+          coverage: none
+          tools: composer:v2
+
+      - name: Install theme dependencies
         run: npm ci --prefix web/themes/its
 
+      - name: Install Composer dependencies
+        run: composer install --no-interaction --prefer-dist
+
+      - name: Prepare PHPUnit output directory
+        run: mkdir -p web/sites/simpletest/browser_output
+
       - name: Validate
-        run: npm run validate --prefix web/themes/its
+        run: npm run validate
 
   deploy:
     runs-on: ubuntu-latest

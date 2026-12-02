@@ -18,4 +18,5 @@ afterEach(() => {
   document.body.removeAttribute('data-once');
   document.documentElement.removeAttribute('data-once');
   jQuery(document).off('.dropdownBehavior');
+  once.remove('dropdownDocumentClose', 'html');
 });

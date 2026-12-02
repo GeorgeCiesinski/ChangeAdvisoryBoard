@@ -52,7 +52,7 @@ function charts_config_chart_alter(array &$element, $chart_id) {
 /**
  * Implements hook_views_pre_view().
  *
- * Bound Statistics-by-Start-Date charts to the 365 days ending at the most
+ * Binds Statistics-by-Start-Date charts to the 365 days ending at the most
  * recent change-request start datetime, instead of a rolling window from "now".
  */
 function charts_config_views_pre_view(ViewExecutable $view, $display_id, array &$args) {
@@ -95,12 +95,25 @@ function charts_config_change_request_start_window(): ?array {
     [':type' => 'change_request']
   )->fetchField();
 
-  if (!$max) {
+  return charts_config_window_from_max_datetime($max === FALSE ? NULL : (string) $max);
+}
+
+/**
+ * Builds a 365-day window ending at the given storage datetime.
+ *
+ * @param string|null $max
+ *   The latest change-request start datetime in storage format, or NULL.
+ *
+ * @return array{min: string, max: string}|null
+ *   Storage-format datetimes, or NULL when $max is empty or invalid.
+ */
+function charts_config_window_from_max_datetime(?string $max): ?array {
+  if ($max === NULL || $max === '') {
     return NULL;
   }
 
   try {
-    $end = new \DateTimeImmutable((string) $max);
+    $end = new \DateTimeImmutable($max);
   }
   catch (\Exception $e) {
     return NULL;

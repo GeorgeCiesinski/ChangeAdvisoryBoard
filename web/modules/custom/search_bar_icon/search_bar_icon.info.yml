@@ -1,5 +1,7 @@
 name: 'search_bar_icon'
 type: module
 core_version_requirement: ^10
-description: 'Alters the search bar form to add magnifying icon'
+description: 'Alters the search bar form to add magnifying icon.'
 package: 'ITS'
+dependencies:
+  - drupal:search

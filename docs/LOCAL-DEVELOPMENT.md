@@ -14,11 +14,22 @@ After SCSS/JS changes, run `build` if you are not using `dev`.
 
 ### Quality scripts
 
-- `ddev npm run test` — run theme JS unit tests with [Vitest](https://vitest.dev/)
-- `ddev npm run format` / `format:fix` — Prettier check / write (theme JS and SCSS)
-- `ddev npm run lint` / `lint:fix` — ESLint check / fix (theme JS)
-- `ddev npm run check` / `check:fix` — format + lint (check or fix)
-- `ddev npm run validate` — `check` then `test` (same gate as Pantheon deploy)
+Theme JS (`web/themes/its`):
+
+- `npm run test:js` — Vitest unit tests
+- `npm run format` / `format:fix` — Prettier check / write
+- `npm run lint` / `lint:fix` — ESLint check / fix
+- `npm run check` / `check:fix` — format + lint
+
+Custom PHP (`web/modules/custom`; needs `composer install`):
+
+- `npm run test:php` or `composer test:php` — PHPUnit unit + kernel tests
+- `npm run lint:php` / `lint:php:fix` — PHPCS Drupal standards
+
+Combined:
+
+- `npm test` — JS then PHP tests
+- `npm run validate` — theme check + JS/PHP tests + PHPCS (same gate as Pantheon deploy)
 
 ## Vite HMR
 
