@@ -23,15 +23,17 @@ CI/CD runs quality checks and deploys code to Pantheon **Dev**, **Test**, and **
 
 Deploy uses GitHub repository secrets `PANTHEON_MACHINE_TOKEN` and `PANTHEON_SSH_KEY`, and variable `PANTHEON_SITE` set to `changeadvisory`. Pantheon machine tokens (PATs) expire after 90 days.
 
-## Import database and files
+## Content import
 
-Export from local DDEV, then upload via the Pantheon Dashboard (more reliable than Terminus for a full import). Integrated Composer on Dev should be green before importing.
+After the first successful code deploy to Dev (Integrated Composer build must be green), import local DB and files once.
+
+The easiest method for a one-time local dump is to use the Pantheon Dashboard to upload your database and files backups:
 
 ```bash
 ddev start
-ddev export-db --file=/tmp/cab.sql.gz
+ddev export-db --file=/tmp/its.sql.gz
 # Archive contents of files/ (not a nested files/ folder). COPYFILE_DISABLE skips macOS ._ junk.
-COPYFILE_DISABLE=1 tar -C web/sites/default/files -czf /tmp/cab-files.tar.gz .
+COPYFILE_DISABLE=1 tar -C web/sites/default/files -czf /tmp/its-files.tar.gz .
 ```
 
-In the Pantheon Dashboard for this site, upload the database and files archives to **Dev**, then clone database and files to **Test** and **Live**.
+Once the backups have been generated, you can go to the Pantheon portal for your site and upload the database and files manually. In my experience, this works better than Terminus commands. Finally, you can clone the files & database to the Pantheon **test** and **live** environment. 

@@ -18,7 +18,7 @@ A Drupal 10 demo of a Change Advisory website, inspired by my work at a post-sec
 - Pantheon CI/CD from GitHub (`develop` → Test, `main` → Live)
 - Vitest unit tests and Prettier/ESLint gates on PRs and deploy
 - Outbound update/user notification emails disabled for this demo
-- Anonymous visitors can view the dashboard and change requests (cannot create)
+- For the purpose of this demo, Anonymous visitors are allowed to view change requests, but cannot create them
 
 ## Quick start
 
@@ -32,7 +32,7 @@ ddev composer install
 ddev launch
 ```
 
-The site is at https://cab-website.ddev.site (or the HTTP URL shown by `ddev describe` if ports are remapped).
+The local development site is at https://cab-website.ddev.site (or the HTTP URL shown by `ddev describe` if ports are remapped).
 
 Admin access:
 
