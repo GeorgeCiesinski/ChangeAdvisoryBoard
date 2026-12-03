@@ -24,11 +24,6 @@
     "src": "src/scss/components/file.scss",
     "isEntry": true
   },
-  "src/scss/components/image-widget.scss": {
-    "file": "assets/image-widget-BNUChD9u.css",
-    "src": "src/scss/components/image-widget.scss",
-    "isEntry": true
-  },
   "src/scss/components/indented.scss": {
     "file": "assets/indented-DgjeqqI2.css",
     "src": "src/scss/components/indented.scss",
@@ -55,7 +50,7 @@
     "isEntry": true
   },
   "src/scss/global.scss": {
-    "file": "assets/global-_Zt1l-3f.css",
+    "file": "assets/global-GHvfAvbX.css",
     "src": "src/scss/global.scss",
     "isEntry": true
   }

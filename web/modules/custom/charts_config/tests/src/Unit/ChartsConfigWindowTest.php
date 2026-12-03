@@ -118,8 +118,13 @@ class ChartsConfigWindowTest extends UnitTestCase {
 
     $this->assertSame('#D95A00', $element['series_pending']['#color']);
     $this->assertSame('#FF0000', $element['series_unsuccessful']['#color']);
-    $this->assertSame('#9B7F00', $element['series_partial']['#color']);
     $this->assertSame('#00954A', $element['series_full']['#color']);
+    $this->assertSame('#9B7F00', $element['series_partial']['#color']);
+    $this->assertSame(12, $element['xaxis']['#labels_font_size']);
+    $this->assertArrayNotHasKey('#labels_rotation', $element['xaxis']);
+    $this->assertSame(420, $element['#height']);
+    $this->assertFalse($element['xaxis']['#raw_options']['slantedText']);
+    $this->assertSame(2, $element['xaxis']['#raw_options']['maxTextLines']);
 
     $series_keys = array_values(array_filter(
       array_keys($element),

@@ -28,6 +28,31 @@ function charts_config_chart_alter(array &$element, $chart_id) {
 
   // Monthly Success Rate stacked column: color + order each series by title.
   if ($chart_id === 'duplicate_of_statistics_block_1') {
+    // Smaller month labels that can wrap/alternate instead of disappearing when
+    // Google Charts decides slanted labels will not fit.
+    $element['#height'] = 420;
+    $element['#height_units'] = 'px';
+    $element['#raw_options'] = [
+      'chartArea' => [
+        'top' => 48,
+        'left' => 56,
+        'right' => 140,
+        'bottom' => 96,
+      ],
+    ];
+    foreach (Element::children($element) as $key) {
+      if (($element[$key]['#type'] ?? '') === 'chart_xaxis') {
+        $element[$key]['#labels_font_size'] = 12;
+        unset($element[$key]['#labels_rotation']);
+        $element[$key]['#raw_options'] = [
+          'slantedText' => FALSE,
+          'showTextEvery' => 1,
+          'maxAlternation' => 2,
+          'maxTextLines' => 2,
+          'minTextSpacing' => 2,
+        ];
+      }
+    }
     charts_config_apply_series_colors($element, charts_config_success_colors());
     return;
   }

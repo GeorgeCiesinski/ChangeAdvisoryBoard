@@ -33,7 +33,6 @@ export default defineConfig({
         dialog: path.resolve(themeRoot, 'src/scss/components/dialog.scss'),
         dropbutton: path.resolve(themeRoot, 'src/scss/components/dropbutton.scss'),
         file: path.resolve(themeRoot, 'src/scss/components/file.scss'),
-        'image-widget': path.resolve(themeRoot, 'src/scss/components/image-widget.scss'),
         indented: path.resolve(themeRoot, 'src/scss/components/indented.scss'),
         node: path.resolve(themeRoot, 'src/scss/components/node.scss'),
         progress: path.resolve(themeRoot, 'src/scss/components/progress.scss'),

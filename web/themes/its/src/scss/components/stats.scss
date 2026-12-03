@@ -7,15 +7,18 @@
 }
 
 .success-chart {
-  overflow-x: scroll;
+  // overflow-y must not be "visible": with overflow-x non-visible, CSS
+  // computes visible → auto and creates an unwanted vertical scrollbar.
+  overflow-x: auto;
   overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
 
   > .view-content {
     border: 1px solid $primary-blue-200;
     border-radius: $radius-sm;
     margin-bottom: 1rem;
-    // width: fit-content;
-    min-width: 881px;
+    // Give Google Charts enough horizontal room for ~12 month labels.
+    min-width: 1000px;
   }
 }
 
@@ -34,12 +37,5 @@
 
   .views-element-container {
     flex: 1;
-  }
-}
-
-@include breakpoint(md) {
-  .success-chart {
-    overflow-x: hidden;
-    overflow-y: hidden;
   }
 }
