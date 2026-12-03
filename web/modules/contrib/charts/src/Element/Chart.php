@@ -2,6 +2,7 @@
 
 namespace Drupal\charts\Element;
 
+use Drupal\charts\Service\ChartTableBuilder;
 use Drupal\Component\Serialization\Json;
 use Drupal\Component\Utility\Html;
 use Drupal\Core\Config\ConfigFactoryInterface;
@@ -15,6 +16,7 @@ use Drupal\charts\Plugin\chart\Library\ChartBase;
 use Drupal\charts\Plugin\chart\Library\ChartInterface;
 use Drupal\charts\Plugin\chart\Library\LibraryRetrieverTrait;
 use Drupal\charts\TypeManager;
+use Drupal\charts\Util\Util;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
@@ -28,34 +30,6 @@ class Chart extends RenderElementBase implements ContainerFactoryPluginInterface
   use LibraryRetrieverTrait;
 
   /**
-   * The config factory service.
-   *
-   * @var \Drupal\Core\Config\ConfigFactoryInterface
-   */
-  protected $configFactory;
-
-  /**
-   * The chart plugin manager.
-   *
-   * @var \Drupal\charts\ChartManager
-   */
-  protected $chartsManager;
-
-  /**
-   * The chart type info service.
-   *
-   * @var \Drupal\charts\Plugin\chart\Type\TypeInterface
-   */
-  protected $chartsTypeManager;
-
-  /**
-   * The module handler service.
-   *
-   * @var \Drupal\Core\Extension\ModuleHandlerInterface
-   */
-  protected $moduleHandler;
-
-  /**
    * Constructs a Chart object.
    *
    * @param array $configuration
@@ -64,22 +38,30 @@ class Chart extends RenderElementBase implements ContainerFactoryPluginInterface
    *   The plugin_id for the plugin instance.
    * @param mixed $plugin_definition
    *   The plugin implementation definition.
-   * @param \Drupal\Core\Config\ConfigFactoryInterface $config_factory
+   * @param \Drupal\Core\Config\ConfigFactoryInterface $configFactory
    *   The config factory service.
-   * @param \Drupal\charts\ChartManager $chart_manager
+   * @param \Drupal\charts\ChartManager $chartsManager
    *   The chart plugin manager.
-   * @param \Drupal\charts\TypeManager $type_manager
+   * @param \Drupal\charts\TypeManager $chartsTypeManager
    *   The chart type manager.
-   * @param \Drupal\Core\Extension\ModuleHandlerInterface $module_handler
+   * @param \Drupal\Core\Extension\ModuleHandlerInterface $moduleHandler
    *   The module handler service.
+   * @param \Drupal\charts\Service\ChartTableBuilder|null $tableBuilder
+   *   The chart table builder service.
    */
-  public function __construct(array $configuration, $plugin_id, $plugin_definition, ConfigFactoryInterface $config_factory, ChartManager $chart_manager, TypeManager $type_manager, ModuleHandlerInterface $module_handler) {
+  public function __construct(
+    array $configuration,
+    string $plugin_id,
+    mixed $plugin_definition,
+    protected ConfigFactoryInterface $configFactory,
+    protected ChartManager $chartsManager,
+    protected TypeManager $chartsTypeManager,
+    protected ModuleHandlerInterface $moduleHandler,
+    protected ?ChartTableBuilder $tableBuilder = NULL,
+  ) {
     parent::__construct($configuration, $plugin_id, $plugin_definition);
-
-    $this->configFactory = $config_factory;
-    $this->chartsManager = $chart_manager;
-    $this->chartsTypeManager = $type_manager;
-    $this->moduleHandler = $module_handler;
+    // @phpstan-ignore-next-line
+    $this->tableBuilder ??= \Drupal::service('charts.table_builder');
   }
 
   /**
@@ -93,7 +75,8 @@ class Chart extends RenderElementBase implements ContainerFactoryPluginInterface
       $container->get('config.factory'),
       $container->get('plugin.manager.charts'),
       $container->get('plugin.manager.charts_type'),
-      $container->get('module_handler')
+      $container->get('module_handler'),
+      $container->get('charts.table_builder')
     );
   }
 
@@ -391,6 +374,42 @@ class Chart extends RenderElementBase implements ContainerFactoryPluginInterface
       '#decimal_count' => $settings['yaxis']['decimal_count'],
     ];
 
+    // Render the series selected as plot lines in the settings as axis plot
+    // lines instead of regular series.
+    if (!$single_axis && !empty($settings['plot_lines']['sources'])) {
+      foreach ($settings['plot_lines']['sources'] as $source_key => $plot_line_settings) {
+        if (empty($plot_line_settings['enabled']) || !preg_match('/^series_(\d+)$/', (string) $source_key, $matches)) {
+          continue;
+        }
+        $series_index = (int) $matches[1];
+        if (!isset($series_data[$series_index]['data']) || !is_array($series_data[$series_index]['data'])) {
+          continue;
+        }
+        $value = Util::firstNumericValue($series_data[$series_index]['data']);
+        if ($value === NULL) {
+          // No numeric value available: keep rendering the regular series.
+          continue;
+        }
+        $plot_line = [
+          'value' => $value,
+          'label' => $plot_line_settings['label_text'] ?? '',
+          'color' => $plot_line_settings['color'] ?? '',
+        ];
+        if (($plot_line_settings['orientation'] ?? 'horizontal') === 'vertical') {
+          $element['xaxis']['#plot_lines'][] = $plot_line;
+        }
+        else {
+          $element['yaxis']['#plot_lines'][] = $plot_line;
+        }
+        // The series is represented by the plot line; do not render it as a
+        // regular series as well.
+        unset($series_data[$series_index]);
+      }
+      if (!$series_data) {
+        return $element;
+      }
+    }
+
     // Create a secondary axis if needed.
     $series_count = count($series_data);
     if (!empty($settings['yaxis']['inherit']) && $series_count === 2) {
@@ -440,6 +459,9 @@ class Chart extends RenderElementBase implements ContainerFactoryPluginInterface
         ];
         if (!empty($data['color'])) {
           $element[$key]['#color'] = $data['color'];
+        }
+        if (!empty($data['chart_type'])) {
+          $element[$key]['#chart_type'] = $data['chart_type'];
         }
         if (isset($element['yaxis'])) {
           $element[$key]['#prefix'] = $settings['yaxis']['prefix'];
@@ -510,9 +532,7 @@ class Chart extends RenderElementBase implements ContainerFactoryPluginInterface
     $visibility = $element['#accessible_table'] ?? 'collapsible';
 
     if ($visibility !== 'disabled') {
-      /** @var \Drupal\charts\Service\ChartTableBuilder $table_builder */
-      $table_builder = \Drupal::service('charts.table_builder');
-      $raw_table = $table_builder->buildTable($element);
+      $raw_table = $this->tableBuilder->buildTable($element);
 
       if ($visibility === 'collapsible') {
         $unique_id = Html::getUniqueId('charts-table-' . $element['#id']);

@@ -17,13 +17,13 @@ settings:
   allowed_values:
     -
       value: associate_director_enterprise_architect
-      label: 'Associate Director, Architecture'
+      label: 'Associate Director, Enterprise Architect'
     -
       value: associate_director_enterprise_solutions
-      label: 'Associate Director, Applications'
+      label: 'Associate Director, Enterprise Solutions'
     -
       value: manager_enterprise_solutions
-      label: 'Manager, Applications'
+      label: 'Manager, Enterprise Solutions'
     -
       value: delegate
       label: Delegate

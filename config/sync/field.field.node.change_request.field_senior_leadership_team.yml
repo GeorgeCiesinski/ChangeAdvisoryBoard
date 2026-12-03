@@ -11,7 +11,7 @@ id: node.change_request.field_senior_leadership_team
 field_name: field_senior_leadership_team
 entity_type: node
 bundle: change_request
-label: 'Leadership Team'
+label: 'Senior Leadership Team'
 description: ''
 required: false
 translatable: false
