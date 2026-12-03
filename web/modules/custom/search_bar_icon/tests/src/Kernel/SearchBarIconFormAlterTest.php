@@ -23,7 +23,7 @@ class SearchBarIconFormAlterTest extends KernelTestBase {
   ];
 
   /**
-   * Asserts placeholder and submit class are applied.
+   * Asserts placeholder, ligature value, icon class, and aria-label are applied.
    */
   public function testFormAlterAddsPlaceholderAndIconClass(): void {
     $form = [
@@ -32,6 +32,7 @@ class SearchBarIconFormAlterTest extends KernelTestBase {
       ],
       'actions' => [
         'submit' => [
+          '#value' => 'Search',
           '#attributes' => [
             'class' => [],
           ],
@@ -43,7 +44,9 @@ class SearchBarIconFormAlterTest extends KernelTestBase {
     search_bar_icon_form_search_block_form_alter($form, $form_state);
 
     $this->assertSame('Search', (string) $form['keys']['#attributes']['placeholder']);
+    $this->assertSame('search', $form['actions']['submit']['#value']);
     $this->assertContains('material-symbols-rounded', $form['actions']['submit']['#attributes']['class']);
+    $this->assertSame('Search', (string) $form['actions']['submit']['#attributes']['aria-label']);
   }
 
 }

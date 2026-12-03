@@ -4,7 +4,7 @@
     "src": "fonts/roboto-mono-v23-latin-regular.woff2"
   },
   "src/js/global.js": {
-    "file": "assets/global-js-BE4OmeTS.js",
+    "file": "assets/global-js-BqpWtmS3.js",
     "name": "global-js",
     "src": "src/js/global.js",
     "isEntry": true
@@ -55,7 +55,7 @@
     "isEntry": true
   },
   "src/scss/global.scss": {
-    "file": "assets/global-DISiA716.css",
+    "file": "assets/global-gfvSR_ee.css",
     "src": "src/scss/global.scss",
     "isEntry": true
   }

@@ -28,10 +28,19 @@ class ChartsConfigStartWindowTest extends KernelTestBase {
   ];
 
   /**
+   * Previous default timezone, restored after each test.
+   *
+   * @var string
+   */
+  private string $previousTimezone;
+
+  /**
    * {@inheritdoc}
    */
   protected function setUp(): void {
     parent::setUp();
+    $this->previousTimezone = date_default_timezone_get();
+    date_default_timezone_set('America/Toronto');
     $this->installEntitySchema('user');
     $this->installEntitySchema('node');
     $this->installConfig(['node']);
@@ -57,6 +66,14 @@ class ChartsConfigStartWindowTest extends KernelTestBase {
       ],
       'primary key' => ['entity_id', 'deleted', 'delta', 'langcode'],
     ]);
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  protected function tearDown(): void {
+    date_default_timezone_set($this->previousTimezone);
+    parent::tearDown();
   }
 
   /**
@@ -91,8 +108,55 @@ class ChartsConfigStartWindowTest extends KernelTestBase {
       ->execute();
 
     $range = charts_config_change_request_start_window();
-    $this->assertSame('2023-06-16T12:00:00', $range['min']);
-    $this->assertSame('2024-06-15T12:00:00', $range['max']);
+    // UTC storage converted to America/Toronto (EDT, UTC-4).
+    $this->assertSame('2023-06-16T08:00:00', $range['min']);
+    $this->assertSame('2024-06-15T08:00:00', $range['max']);
+  }
+
+  /**
+   * Asserts future-dated starts are excluded from the MAX window end.
+   */
+  public function testWindowIgnoresFutureStarts(): void {
+    $past = Node::create([
+      'type' => 'change_request',
+      'title' => 'CR-past',
+      'status' => 1,
+    ]);
+    $past->save();
+    $future = Node::create([
+      'type' => 'change_request',
+      'title' => 'CR-future',
+      'status' => 1,
+    ]);
+    $future->save();
+
+    $this->container->get('database')->insert('node__field_date_and_time')
+      ->fields([
+        'bundle' => 'change_request',
+        'deleted' => 0,
+        'entity_id' => $past->id(),
+        'revision_id' => $past->getRevisionId(),
+        'langcode' => $past->language()->getId(),
+        'delta' => 0,
+        'field_date_and_time_value' => '2024-06-15T12:00:00',
+        'field_date_and_time_end_value' => '2024-06-15T13:00:00',
+      ])
+      ->execute();
+    $this->container->get('database')->insert('node__field_date_and_time')
+      ->fields([
+        'bundle' => 'change_request',
+        'deleted' => 0,
+        'entity_id' => $future->id(),
+        'revision_id' => $future->getRevisionId(),
+        'langcode' => $future->language()->getId(),
+        'delta' => 0,
+        'field_date_and_time_value' => '2099-01-01T00:00:00',
+        'field_date_and_time_end_value' => '2099-01-01T01:00:00',
+      ])
+      ->execute();
+
+    $range = charts_config_change_request_start_window();
+    $this->assertSame('2024-06-15T08:00:00', $range['max']);
   }
 
 }

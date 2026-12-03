@@ -5,6 +5,7 @@
  * Forbids bracket characters in change-request form submissions.
  */
 
+use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Form\FormStateInterface;
 
 /**
@@ -46,7 +47,7 @@ function custom_form_validation_custom_validation(array &$form, FormStateInterfa
  * @param string $field_name
  *   The form field machine name used for error reporting.
  * @param mixed $value
- *   The submitted value, which may be a string or nested array.
+ *   The submitted value, which may be a string, entity, or nested array.
  * @param \Drupal\Core\Form\FormStateInterface $form_state
  *   The current form state.
  *
@@ -60,8 +61,20 @@ function custom_form_validation_validate_no_brackets($field_name, $value, FormSt
       return FALSE;
     }
   }
+  elseif ($value instanceof EntityInterface) {
+    return custom_form_validation_validate_no_brackets($field_name, $value->label(), $form_state);
+  }
   elseif (is_array($value)) {
-    foreach ($value as $sub_value) {
+    // Autocreate entity reference widgets nest the new entity under 'entity'.
+    if (isset($value['entity']) && $value['entity'] instanceof EntityInterface) {
+      if (!custom_form_validation_validate_no_brackets($field_name, $value['entity'], $form_state)) {
+        return FALSE;
+      }
+    }
+    foreach ($value as $key => $sub_value) {
+      if ($key === 'entity') {
+        continue;
+      }
       if (!custom_form_validation_validate_no_brackets($field_name, $sub_value, $form_state)) {
         return FALSE;
       }

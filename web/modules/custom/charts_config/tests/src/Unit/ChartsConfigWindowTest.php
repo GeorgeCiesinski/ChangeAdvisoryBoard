@@ -12,11 +12,28 @@ use Drupal\Tests\UnitTestCase;
 class ChartsConfigWindowTest extends UnitTestCase {
 
   /**
+   * Previous default timezone, restored after each test.
+   *
+   * @var string
+   */
+  private string $previousTimezone;
+
+  /**
    * {@inheritdoc}
    */
   protected function setUp(): void {
     parent::setUp();
     require_once dirname(__DIR__, 3) . '/charts_config.module';
+    $this->previousTimezone = date_default_timezone_get();
+    date_default_timezone_set('America/Toronto');
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  protected function tearDown(): void {
+    date_default_timezone_set($this->previousTimezone);
+    parent::tearDown();
   }
 
   /**
@@ -31,6 +48,17 @@ class ChartsConfigWindowTest extends UnitTestCase {
    * @covers ::charts_config_window_from_max_datetime
    */
   public function testWindowFromMaxDatetimeBuilds365DayRange(): void {
+    // UTC storage 12:00 → America/Toronto EDT (UTC-4) = 08:00 local.
+    $range = charts_config_window_from_max_datetime('2024-06-15T12:00:00');
+    $this->assertSame('2023-06-16T08:00:00', $range['min']);
+    $this->assertSame('2024-06-15T08:00:00', $range['max']);
+  }
+
+  /**
+   * @covers ::charts_config_window_from_max_datetime
+   */
+  public function testWindowFromMaxDatetimeUsesActiveTimezone(): void {
+    date_default_timezone_set('UTC');
     $range = charts_config_window_from_max_datetime('2024-06-15T12:00:00');
     $this->assertSame('2023-06-16T12:00:00', $range['min']);
     $this->assertSame('2024-06-15T12:00:00', $range['max']);
@@ -40,12 +68,17 @@ class ChartsConfigWindowTest extends UnitTestCase {
    * @covers ::charts_config_chart_alter
    */
   public function testChartAlterAppliesSharedTypography(): void {
-    $element = [];
+    $element = [
+      'xaxis' => ['#type' => 'chart_xaxis'],
+      'yaxis' => ['#type' => 'chart_yaxis'],
+    ];
     charts_config_chart_alter($element, 'some_other_chart');
     $this->assertSame(20, $element['#title_font_size']);
     $this->assertSame('bold', $element['#title_font_weight']);
     $this->assertSame('#004B78', $element['#title_color']);
     $this->assertSame(20, $element['#labels_font_size']);
+    $this->assertSame(20, $element['xaxis']['#labels_font_size']);
+    $this->assertSame(20, $element['yaxis']['#labels_font_size']);
     $this->assertArrayNotHasKey('#colors', $element);
   }
 

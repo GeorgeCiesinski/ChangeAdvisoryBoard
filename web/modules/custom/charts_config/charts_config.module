@@ -17,6 +17,15 @@ function charts_config_chart_alter(array &$element, $chart_id) {
   $element['#title_color'] = '#004B78';
   $element['#labels_font_size'] = 20;
 
+  // Google Charts reads axis label size from chart_xaxis / chart_yaxis children,
+  // not the chart root.
+  foreach (Element::children($element) as $key) {
+    $type = $element[$key]['#type'] ?? '';
+    if ($type === 'chart_xaxis' || $type === 'chart_yaxis') {
+      $element[$key]['#labels_font_size'] = 20;
+    }
+  }
+
   // Monthly Success Rate stacked column: color + order each series by title.
   if ($chart_id === 'duplicate_of_statistics_block_1') {
     charts_config_apply_series_colors($element, charts_config_success_colors());
@@ -195,6 +204,11 @@ function charts_config_views_pre_view(ViewExecutable $view, $display_id, array &
     return;
   }
 
+  // Avoid mutating the Views UI live-preview tempstore copy.
+  if (!empty($view->live_preview)) {
+    return;
+  }
+
   $filters = $view->display_handler->getOption('filters') ?: [];
   if (!isset($filters['field_date_and_time_value'])) {
     return;
@@ -212,22 +226,31 @@ function charts_config_views_pre_view(ViewExecutable $view, $display_id, array &
     'type' => 'date',
   ];
   $view->display_handler->overrideOption('filters', $filters);
+
+  // Absolute window strings are interpreted in the active timezone.
+  $view->element['#cache']['contexts'][] = 'timezone';
 }
 
 /**
  * Absolute start/end datetimes for the stats window.
  *
  * @return array{min: string, max: string}|null
- *   Storage-format datetimes, or NULL when no published change requests exist.
+ *   User-timezone datetimes for the datetime Views filter, or NULL when no
+ *   published change requests exist.
  */
 function charts_config_change_request_start_window(): ?array {
   $database = \Drupal::database();
+  $now = gmdate('Y-m-d\TH:i:s');
   $max = $database->query(
     "SELECT MAX(d.field_date_and_time_value)
      FROM {node__field_date_and_time} d
      INNER JOIN {node_field_data} n ON n.nid = d.entity_id AND n.langcode = d.langcode
-     WHERE n.status = 1 AND n.type = :type AND d.deleted = 0",
-    [':type' => 'change_request']
+     WHERE n.status = 1 AND n.type = :type AND d.deleted = 0
+       AND d.field_date_and_time_value <= :now",
+    [
+      ':type' => 'change_request',
+      ':now' => $now,
+    ]
   )->fetchField();
 
   return charts_config_window_from_max_datetime($max === FALSE ? NULL : (string) $max);
@@ -236,11 +259,14 @@ function charts_config_change_request_start_window(): ?array {
 /**
  * Builds a 365-day window ending at the given storage datetime.
  *
+ * Datetime Views filters interpret type=date strings in the active user
+ * timezone, so UTC storage instants are converted before formatting.
+ *
  * @param string|null $max
- *   The latest change-request start datetime in storage format, or NULL.
+ *   The latest change-request start datetime in UTC storage format, or NULL.
  *
  * @return array{min: string, max: string}|null
- *   Storage-format datetimes, or NULL when $max is empty or invalid.
+ *   User-timezone datetimes, or NULL when $max is empty or invalid.
  */
 function charts_config_window_from_max_datetime(?string $max): ?array {
   if ($max === NULL || $max === '') {
@@ -248,16 +274,18 @@ function charts_config_window_from_max_datetime(?string $max): ?array {
   }
 
   try {
-    $end = new \DateTimeImmutable($max);
+    $utc = new \DateTimeZone('UTC');
+    $end = new \DateTimeImmutable($max, $utc);
   }
   catch (\Exception $e) {
     return NULL;
   }
 
   $start = $end->modify('-365 days');
+  $user_tz = new \DateTimeZone(date_default_timezone_get());
 
   return [
-    'min' => $start->format('Y-m-d\TH:i:s'),
-    'max' => $end->format('Y-m-d\TH:i:s'),
+    'min' => $start->setTimezone($user_tz)->format('Y-m-d\TH:i:s'),
+    'max' => $end->setTimezone($user_tz)->format('Y-m-d\TH:i:s'),
   ];
 }

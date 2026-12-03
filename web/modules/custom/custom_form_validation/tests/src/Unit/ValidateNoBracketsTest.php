@@ -60,4 +60,48 @@ class ValidateNoBracketsTest extends UnitTestCase {
     );
   }
 
+  /**
+   * @covers ::custom_form_validation_validate_no_brackets
+   */
+  public function testRejectsAutocreateEntityLabelsWithBrackets(): void {
+    $entity = $this->createMock(\Drupal\Core\Entity\EntityInterface::class);
+    $entity->expects($this->once())
+      ->method('label')
+      ->willReturn('John(IT)');
+
+    $form_state = $this->createMock(FormStateInterface::class);
+    $form_state->expects($this->once())
+      ->method('setErrorByName')
+      ->with('field_advisors', $this->anything());
+
+    $this->assertFalse(
+      custom_form_validation_validate_no_brackets(
+        'field_advisors',
+        ['entity' => $entity],
+        $form_state
+      )
+    );
+  }
+
+  /**
+   * @covers ::custom_form_validation_validate_no_brackets
+   */
+  public function testAcceptsAutocreateEntityLabelsWithoutBrackets(): void {
+    $entity = $this->createMock(\Drupal\Core\Entity\EntityInterface::class);
+    $entity->expects($this->once())
+      ->method('label')
+      ->willReturn('Jane Doe');
+
+    $form_state = $this->createMock(FormStateInterface::class);
+    $form_state->expects($this->never())->method('setErrorByName');
+
+    $this->assertTrue(
+      custom_form_validation_validate_no_brackets(
+        'field_advisors',
+        ['entity' => $entity],
+        $form_state
+      )
+    );
+  }
+
 }

@@ -12,5 +12,8 @@ use Drupal\Core\Form\FormStateInterface;
  */
 function search_bar_icon_form_search_block_form_alter(array &$form, FormStateInterface $form_state) {
   $form['keys']['#attributes']['placeholder'] = t('Search');
+  // Material Symbols ligatures match the lowercase icon name.
+  $form['actions']['submit']['#value'] = 'search';
   $form['actions']['submit']['#attributes']['class'][] = 'material-symbols-rounded';
+  $form['actions']['submit']['#attributes']['aria-label'] = t('Search');
 }
