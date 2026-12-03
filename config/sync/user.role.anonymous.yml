@@ -26,7 +26,6 @@ permissions:
   - 'access site-wide contact form'
   - 'search content'
   - 'use text format restricted_html'
-  - 'view change_request revisions'
   - 'view field_board_outcome'
   - 'view field_chair_approval'
   - 'view field_chair_notes'
