@@ -1,5 +1,11 @@
 @use '../abstracts' as *;
 
+// Prevent Google Charts tooltips from stealing hover (SVG flicker loop).
+.charts-google svg > g > g.google-visualization-tooltip,
+.google-visualization-tooltip {
+  pointer-events: none;
+}
+
 .success-chart {
   overflow-x: scroll;
   overflow-y: hidden;
