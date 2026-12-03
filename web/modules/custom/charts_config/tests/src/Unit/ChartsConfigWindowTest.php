@@ -83,9 +83,9 @@ class ChartsConfigWindowTest extends UnitTestCase {
 
     charts_config_chart_alter($element, 'duplicate_of_statistics_block_1');
 
-    $this->assertSame('#FF9A1F', $element['series_pending']['#color']);
+    $this->assertSame('#D95A00', $element['series_pending']['#color']);
     $this->assertSame('#FF0000', $element['series_unsuccessful']['#color']);
-    $this->assertSame('#FFC107', $element['series_partial']['#color']);
+    $this->assertSame('#9B7F00', $element['series_partial']['#color']);
     $this->assertSame('#00954A', $element['series_full']['#color']);
 
     $series_keys = array_values(array_filter(
@@ -130,7 +130,7 @@ class ChartsConfigWindowTest extends UnitTestCase {
       $element['attachment_2_series']['#data']
     );
     $this->assertSame(
-      ['#00954A', '#FFC107', '#FF9A1F', '#FF0000'],
+      ['#00954A', '#9B7F00', '#D95A00', '#FF0000'],
       $element['#colors']
     );
   }
@@ -163,7 +163,7 @@ class ChartsConfigWindowTest extends UnitTestCase {
       $element['attachment_1_series']['#data']
     );
     $this->assertSame(
-      ['#00954A', '#FF9A1F', '#FF0000'],
+      ['#00954A', '#D95A00', '#FF0000'],
       $element['#colors']
     );
   }
@@ -173,7 +173,7 @@ class ChartsConfigWindowTest extends UnitTestCase {
    */
   public function testColorForLabelIsCaseInsensitive(): void {
     $map = charts_config_success_colors();
-    $this->assertSame('#FFC107', charts_config_color_for_label('  Partially Successful  ', $map));
+    $this->assertSame('#9B7F00', charts_config_color_for_label('  Partially Successful  ', $map));
     $this->assertNull(charts_config_color_for_label('Unknown', $map));
   }
 

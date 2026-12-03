@@ -79,12 +79,13 @@ $secondary-darkgreen-700: #004137;
 $secondary-darkgreen-800: #002b24;
 $secondary-darkgreen-900: #001612;
 
-// Indicative
-$orange: #ffa500;
-$orange-darker: #c47f00;
+// Indicative — keep in sync with charts_config_success_colors() (WCAG non-text ≥3:1).
+// Pending/urgent = deep orange; partial = yellow-gold (kept distinct on purpose).
+$orange: #d95a00;
+$orange-darker: #ad4800;
+$amber: #9b7f00;
+$amber-darker: #7c6600;
 $red: #ff0000;
 $red-darker: #c50000;
-$blue: #008080;
-$blue-darker: #006262;
-$green: #008000;
-$green-darker: #006c00;
+$green: #00954a;
+$green-darker: #00773b;

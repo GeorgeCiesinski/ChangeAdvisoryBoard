@@ -44,10 +44,13 @@ function charts_config_chart_alter(array &$element, $chart_id) {
  *   Normalized lowercase labels keyed to hex colors.
  */
 function charts_config_success_colors(): array {
+  // Chart fills / legend swatches: WCAG non-text contrast ≥3:1 on white and
+  // table row blues (#E6EDF2 / #DAE4EC). Prefer original hue; darken only when
+  // needed (amber/orange). Table label text uses dark brand color separately.
   return [
     'fully successful' => '#00954A',
-    'partially successful' => '#FFC107',
-    'pending' => '#FF9A1F',
+    'partially successful' => '#9B7F00',
+    'pending' => '#D95A00',
     'unsuccessful' => '#FF0000',
   ];
 }
@@ -61,9 +64,10 @@ function charts_config_success_colors(): array {
  *   Normalized lowercase labels keyed to hex colors.
  */
 function charts_config_urgency_colors(): array {
+  // Same non-text ≥3:1 greens/oranges/reds as charts_config_success_colors().
   return [
     'regular (3 or more days)' => '#00954A',
-    'urgent (less than 3 days)' => '#FF9A1F',
+    'urgent (less than 3 days)' => '#D95A00',
     'emergency (immediate)' => '#FF0000',
   ];
 }
