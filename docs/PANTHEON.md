@@ -23,6 +23,8 @@ CI/CD runs quality checks and deploys code to Pantheon **Dev**, **Test**, and **
 
 Deploy uses GitHub repository secrets `PANTHEON_MACHINE_TOKEN` and `PANTHEON_SSH_KEY`, and variable `PANTHEON_SITE` set to `changeadvisory`. Pantheon machine tokens (PATs) expire after 90 days.
 
+The deploy workflow declares GitHub Environments `dev`, `test`, and `live` (each with the Pantheon URL above). They appear under the repository **Deployments** / **Environments** pages: pushes to `develop` update **dev** and **test**; pushes to `main` also update **live**.
+
 ## Content import
 
 After the first successful code deploy to Dev (Integrated Composer build must be green), import local DB and files once.
