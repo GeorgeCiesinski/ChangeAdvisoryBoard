@@ -42,7 +42,7 @@
           try {
             shouldExpand = sessionStorage.getItem(STORAGE_KEY) === '1';
           }
-          catch (e) {
+          catch {
             // sessionStorage may be unavailable.
           }
         }
@@ -55,7 +55,7 @@
           try {
             sessionStorage.setItem(STORAGE_KEY, expanded ? '1' : '0');
           }
-          catch (e) {
+          catch {
             // Ignore quota / private-mode failures.
           }
         });
