@@ -23,7 +23,7 @@ class SearchBarIconFormAlterTest extends KernelTestBase {
   ];
 
   /**
-   * Asserts placeholder, ligature value, icon class, and aria-label are applied.
+   * Asserts placeholder, ligature, icon class, and aria-label are applied.
    */
   public function testFormAlterAddsPlaceholderAndIconClass(): void {
     $form = [

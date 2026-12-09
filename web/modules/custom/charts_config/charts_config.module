@@ -17,8 +17,8 @@ function charts_config_chart_alter(array &$element, $chart_id) {
   $element['#title_color'] = '#004B78';
   $element['#labels_font_size'] = 20;
 
-  // Google Charts reads axis label size from chart_xaxis / chart_yaxis children,
-  // not the chart root.
+  // Google Charts reads axis label size from chart_xaxis / chart_yaxis
+  // children, not the chart root.
   foreach (Element::children($element) as $key) {
     $type = $element[$key]['#type'] ?? '';
     if ($type === 'chart_xaxis' || $type === 'chart_yaxis') {
@@ -122,8 +122,9 @@ function charts_config_color_for_label(string $label, array $color_map): ?string
 }
 
 /**
- * Sort rank for a label within a color map (lower = earlier / higher in legend).
+ * Sort rank for a label within a color map.
  *
+ * Lower ranks appear earlier / higher in the legend.
  * Unmapped labels sort after mapped ones.
  */
 function charts_config_label_rank(string $label, array $color_map): int {

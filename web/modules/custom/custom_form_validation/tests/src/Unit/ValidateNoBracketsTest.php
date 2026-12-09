@@ -2,6 +2,7 @@
 
 namespace Drupal\Tests\custom_form_validation\Unit;
 
+use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Tests\UnitTestCase;
 
@@ -64,7 +65,7 @@ class ValidateNoBracketsTest extends UnitTestCase {
    * @covers ::custom_form_validation_validate_no_brackets
    */
   public function testRejectsAutocreateEntityLabelsWithBrackets(): void {
-    $entity = $this->createMock(\Drupal\Core\Entity\EntityInterface::class);
+    $entity = $this->createMock(EntityInterface::class);
     $entity->expects($this->once())
       ->method('label')
       ->willReturn('John(IT)');
@@ -87,7 +88,7 @@ class ValidateNoBracketsTest extends UnitTestCase {
    * @covers ::custom_form_validation_validate_no_brackets
    */
   public function testAcceptsAutocreateEntityLabelsWithoutBrackets(): void {
-    $entity = $this->createMock(\Drupal\Core\Entity\EntityInterface::class);
+    $entity = $this->createMock(EntityInterface::class);
     $entity->expects($this->once())
       ->method('label')
       ->willReturn('Jane Doe');
