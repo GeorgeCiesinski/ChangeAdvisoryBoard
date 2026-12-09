@@ -14,8 +14,12 @@ globalThis.Drupal = { behaviors: {} };
 globalThis.drupalSettings = {};
 
 afterEach(() => {
+  if (Drupal.behaviors.dropdownBehavior?.detach) {
+    Drupal.behaviors.dropdownBehavior.detach(document, {}, 'unload');
+  }
   document.body.innerHTML = '';
   document.body.removeAttribute('data-once');
   document.documentElement.removeAttribute('data-once');
   jQuery(document).off('.dropdownBehavior');
+  once.remove('dropdownDocumentClose', 'body');
 });

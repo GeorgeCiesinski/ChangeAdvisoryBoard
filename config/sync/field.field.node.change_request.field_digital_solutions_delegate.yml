@@ -10,8 +10,8 @@ id: node.change_request.field_digital_solutions_delegate
 field_name: field_digital_solutions_delegate
 entity_type: node
 bundle: change_request
-label: 'Platform Delegates'
-description: 'Platform delegate first and last name. Separate individuals using commas.'
+label: 'Digital Solutions Delegates'
+description: 'Digital Solutions delegate first and last name. Separate individuals using commas.'
 required: false
 translatable: false
 default_value: {  }

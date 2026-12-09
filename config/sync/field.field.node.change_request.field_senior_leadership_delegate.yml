@@ -10,8 +10,8 @@ id: node.change_request.field_senior_leadership_delegate
 field_name: field_senior_leadership_delegate
 entity_type: node
 bundle: change_request
-label: 'Leadership Team Delegates'
-description: 'Leadership Team delegate first and last name. Separate individuals using commas.'
+label: 'Senior Leadership Team Delegates'
+description: 'Senior Leadership Team delegate first and last name. Separate individuals using commas.'
 required: false
 translatable: false
 default_value: {  }

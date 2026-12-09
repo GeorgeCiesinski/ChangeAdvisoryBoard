@@ -132,5 +132,15 @@
                 "      composer remove drupal/core-project-message"
             ]
         }
+    },
+    "require-dev": {
+        "drupal/core-dev": "^10"
+    },
+    "scripts": {
+        "test:php": "mkdir -p web/sites/simpletest/browser_output && phpunit --configuration=\"$PWD/phpunit.xml.dist\" --testsuite=custom",
+        "test:php:unit": "mkdir -p web/sites/simpletest/browser_output && phpunit --configuration=\"$PWD/phpunit.xml.dist\" --testsuite=unit",
+        "test:php:kernel": "mkdir -p web/sites/simpletest/browser_output && phpunit --configuration=\"$PWD/phpunit.xml.dist\" --testsuite=kernel",
+        "lint:php": "phpcs --standard=Drupal,DrupalPractice --extensions=php,module,inc,install,info,yml web/modules/custom",
+        "lint:php:fix": "phpcbf --standard=Drupal,DrupalPractice --extensions=php,module,inc,install,info,yml web/modules/custom"
     }
 }

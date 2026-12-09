@@ -11,7 +11,7 @@ id: node.change_request.field_digital_solutions
 field_name: field_digital_solutions
 entity_type: node
 bundle: change_request
-label: 'Platform (One Vote)'
+label: 'Digital Solutions (One Vote)'
 description: ''
 required: true
 translatable: false

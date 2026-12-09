@@ -17,10 +17,10 @@ settings:
   allowed_values:
     -
       value: associate_director_architect_its_security
-      label: 'Associate Director, Security Architecture'
+      label: 'Associate Director & Architect ITS Security'
     -
       value: manager_it_security
-      label: 'Manager, Security'
+      label: 'Manager, IT Security'
     -
       value: delegate
       label: Delegate

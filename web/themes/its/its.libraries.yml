@@ -33,12 +33,6 @@ file:
     component:
       src/scss/components/file.scss: {}
 
-image-widget:
-  vite: true
-  css:
-    component:
-      src/scss/components/image-widget.scss: {}
-
 indented:
   vite: true
   css:

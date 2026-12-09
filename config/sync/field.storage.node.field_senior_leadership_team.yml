@@ -17,22 +17,22 @@ settings:
   allowed_values:
     -
       value: director_digital_solutions
-      label: 'Director, Platform'
+      label: 'Director, Digital Solutions'
     -
       value: director_enterprise_applications
-      label: 'Director, Applications'
+      label: 'Director, Enterprise Applications'
     -
       value: director_information_technology_security_and_project_management
-      label: 'Director, Security and Delivery'
+      label: 'Director, Information Technology Security and Project Management'
     -
       value: director_it_client_services
-      label: 'Director, Client Services'
+      label: 'Director, IT Client Services'
     -
       value: director_it_security_and_strategic_lead_enterprise_web_project
-      label: 'Director, Security Strategy'
+      label: 'Director IT Security and Strategic Lead, Enterprise Web Project'
     -
       value: acting_director_project_management_office
-      label: 'Acting Director, Project Management'
+      label: 'Acting Director, Project Management Office'
     -
       value: delegate
       label: Delegate

@@ -10,8 +10,8 @@ id: node.change_request.field_itcs_delegate
 field_name: field_itcs_delegate
 entity_type: node
 bundle: change_request
-label: 'Client Services Delegates'
-description: 'Client Services delegate first and last name. Separate individuals using commas.'
+label: 'IT Client Services Delegates'
+description: 'ITCS delegate first and last name. Separate individuals using commas.'
 required: false
 translatable: false
 default_value: {  }

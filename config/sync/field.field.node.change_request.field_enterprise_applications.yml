@@ -11,7 +11,7 @@ id: node.change_request.field_enterprise_applications
 field_name: field_enterprise_applications
 entity_type: node
 bundle: change_request
-label: 'Applications (One Vote)'
+label: 'Enterprise Applications (One Vote)'
 description: ''
 required: true
 translatable: false

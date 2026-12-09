@@ -5,7 +5,7 @@ import eslintConfigPrettier from 'eslint-config-prettier';
 /** @type {import('eslint').Linter.Config[]} */
 export default [
   {
-    ignores: ['dist/**', 'node_modules/**', 'overrides/**', 'css/**', 'js/**'],
+    ignores: ['dist/**', 'node_modules/**', 'overrides/**'],
   },
   js.configs.recommended,
   {
