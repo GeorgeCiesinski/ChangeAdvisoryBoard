@@ -5,6 +5,7 @@
  * Custom Charts configuration and statistics view date-window overrides.
  */
 
+use Drupal\Core\Render\Element;
 use Drupal\views\ViewExecutable;
 
 /**
@@ -16,47 +17,221 @@ function charts_config_chart_alter(array &$element, $chart_id) {
   $element['#title_color'] = '#004B78';
   $element['#labels_font_size'] = 20;
 
-  // Success column (block_1) and Outcome donut (attachment_2).
-  if ($chart_id === 'duplicate_of_statistics_block_1' || $chart_id === 'duplicate_of_statistics_attachment_2') {
-    $element['#colors'] = [
-      '#00954A',
-      '#0000FF',
-      '#FF9A1F',
-      '#FF0000',
-      '#7F00FF',
-      '#DA70D6',
-      '#008080',
-      '#43e8d8',
-      '#FDDA0D',
-      '#800020',
-    ];
+  // Google Charts reads axis label size from chart_xaxis / chart_yaxis
+  // children, not the chart root.
+  foreach (Element::children($element) as $key) {
+    $type = $element[$key]['#type'] ?? '';
+    if ($type === 'chart_xaxis' || $type === 'chart_yaxis') {
+      $element[$key]['#labels_font_size'] = 20;
+    }
   }
 
-  // Urgency donut (attachment_1).
-  if ($chart_id === 'duplicate_of_statistics_attachment_1') {
-    $element['#colors'] = [
-      '#FF9A1F',
-      '#FF0000',
-      '#00954A',
-      '#0000FF',
-      '#7F00FF',
-      '#DA70D6',
-      '#008080',
-      '#43e8d8',
-      '#FDDA0D',
-      '#800020',
+  // Monthly Success Rate stacked column: color + order each series by title.
+  if ($chart_id === 'duplicate_of_statistics_block_1') {
+    // Smaller month labels that can wrap/alternate instead of disappearing when
+    // Google Charts decides slanted labels will not fit.
+    $element['#height'] = 420;
+    $element['#height_units'] = 'px';
+    $element['#raw_options'] = [
+      'chartArea' => [
+        'top' => 48,
+        'left' => 56,
+        'right' => 140,
+        'bottom' => 96,
+      ],
     ];
+    foreach (Element::children($element) as $key) {
+      if (($element[$key]['#type'] ?? '') === 'chart_xaxis') {
+        $element[$key]['#labels_font_size'] = 12;
+        unset($element[$key]['#labels_rotation']);
+        $element[$key]['#raw_options'] = [
+          'slantedText' => FALSE,
+          'showTextEvery' => 1,
+          'maxAlternation' => 2,
+          'maxTextLines' => 2,
+          'minTextSpacing' => 2,
+        ];
+      }
+    }
+    charts_config_apply_series_colors($element, charts_config_success_colors());
+    return;
+  }
+
+  // Outcome donut: same success labels as the monthly chart.
+  if ($chart_id === 'duplicate_of_statistics_attachment_2') {
+    charts_config_apply_donut_colors($element, charts_config_success_colors());
+    return;
+  }
+
+  // Urgency donut: traffic-light by urgency label.
+  if ($chart_id === 'duplicate_of_statistics_attachment_1') {
+    charts_config_apply_donut_colors($element, charts_config_urgency_colors());
+  }
+}
+
+/**
+ * Label → color map for field_success (Monthly Success Rate and Outcome).
+ *
+ * Key order is the canonical legend/series order: green → amber → yellow → red.
+ *
+ * @return array<string, string>
+ *   Normalized lowercase labels keyed to hex colors.
+ */
+function charts_config_success_colors(): array {
+  // Chart fills / legend swatches: WCAG non-text contrast ≥3:1 on white and
+  // table row blues (#E6EDF2 / #DAE4EC). Prefer original hue; darken only when
+  // needed (amber/orange). Table label text uses dark brand color separately.
+  return [
+    'fully successful' => '#00954A',
+    'partially successful' => '#9B7F00',
+    'pending' => '#D95A00',
+    'unsuccessful' => '#FF0000',
+  ];
+}
+
+/**
+ * Label → color map for field_urgency (rendered display labels).
+ *
+ * Key order is the canonical legend order: green → yellow → red.
+ *
+ * @return array<string, string>
+ *   Normalized lowercase labels keyed to hex colors.
+ */
+function charts_config_urgency_colors(): array {
+  // Same non-text ≥3:1 greens/oranges/reds as charts_config_success_colors().
+  return [
+    'regular (3 or more days)' => '#00954A',
+    'urgent (less than 3 days)' => '#D95A00',
+    'emergency (immediate)' => '#FF0000',
+  ];
+}
+
+/**
+ * Normalizes a chart label for map lookup.
+ */
+function charts_config_normalize_label(string $label): string {
+  return mb_strtolower(trim(strip_tags(htmlspecialchars_decode($label))));
+}
+
+/**
+ * Resolves a hex color for a label, or NULL when unmapped.
+ */
+function charts_config_color_for_label(string $label, array $color_map): ?string {
+  $key = charts_config_normalize_label($label);
+  return $color_map[$key] ?? NULL;
+}
+
+/**
+ * Sort rank for a label within a color map.
+ *
+ * Lower ranks appear earlier / higher in the legend.
+ * Unmapped labels sort after mapped ones.
+ */
+function charts_config_label_rank(string $label, array $color_map): int {
+  $key = charts_config_normalize_label($label);
+  $keys = array_keys($color_map);
+  $index = array_search($key, $keys, TRUE);
+  return $index === FALSE ? count($keys) + 100 : (int) $index;
+}
+
+/**
+ * Sets #color on each chart_data series and reorders them for stacked columns.
+ *
+ * Google Charts draws the first series at the bottom of a stacked column and
+ * lists legend items in reverse of that (top of legend = top of stack). Feed
+ * series red → green in data order so the visible legend reads green → red.
+ *
+ * @param array $element
+ *   Chart render element.
+ * @param array<string, string> $color_map
+ *   Normalized label → hex color map (green → red key order).
+ */
+function charts_config_apply_series_colors(array &$element, array $color_map): void {
+  $series = [];
+  foreach (Element::children($element) as $key) {
+    if (($element[$key]['#type'] ?? '') !== 'chart_data') {
+      continue;
+    }
+    $title = (string) ($element[$key]['#title'] ?? '');
+    if ($title !== '') {
+      $color = charts_config_color_for_label($title, $color_map);
+      if ($color !== NULL) {
+        $element[$key]['#color'] = $color;
+      }
+    }
+    $series[$key] = $element[$key];
+    unset($element[$key]);
+  }
+
+  // Reverse of the canonical map order: first series = stack bottom = red.
+  uasort($series, static function (array $a, array $b) use ($color_map): int {
+    $title_a = (string) ($a['#title'] ?? '');
+    $title_b = (string) ($b['#title'] ?? '');
+    return charts_config_label_rank($title_b, $color_map) <=> charts_config_label_rank($title_a, $color_map);
+  });
+
+  // Preserve non-series children (axes, etc.), then append ordered series.
+  foreach ($series as $key => $series_element) {
+    $element[$key] = $series_element;
+  }
+}
+
+/**
+ * Sorts donut slice rows and builds a matching positional #colors array.
+ *
+ * Single-axis Views charts store rows as [label, value] on the series #data.
+ *
+ * @param array $element
+ *   Chart render element.
+ * @param array<string, string> $color_map
+ *   Normalized label → hex color map (ordered).
+ */
+function charts_config_apply_donut_colors(array &$element, array $color_map): void {
+  $colors = [];
+  foreach (Element::children($element) as $key) {
+    if (($element[$key]['#type'] ?? '') !== 'chart_data') {
+      continue;
+    }
+    $data = $element[$key]['#data'] ?? [];
+    if (!is_array($data)) {
+      continue;
+    }
+
+    usort($data, static function (mixed $a, mixed $b) use ($color_map): int {
+      $label_a = (is_array($a) && isset($a[0])) ? (string) $a[0] : '';
+      $label_b = (is_array($b) && isset($b[0])) ? (string) $b[0] : '';
+      return charts_config_label_rank($label_a, $color_map) <=> charts_config_label_rank($label_b, $color_map);
+    });
+    $element[$key]['#data'] = $data;
+
+    foreach ($data as $row) {
+      if (!is_array($row) || !isset($row[0])) {
+        continue;
+      }
+      $color = charts_config_color_for_label((string) $row[0], $color_map);
+      if ($color !== NULL) {
+        $colors[] = $color;
+      }
+    }
+  }
+  if ($colors) {
+    $element['#colors'] = $colors;
   }
 }
 
 /**
  * Implements hook_views_pre_view().
  *
- * Bound Statistics-by-Start-Date charts to the 365 days ending at the most
+ * Binds Statistics-by-Start-Date charts to the 365 days ending at the most
  * recent change-request start datetime, instead of a rolling window from "now".
  */
 function charts_config_views_pre_view(ViewExecutable $view, $display_id, array &$args) {
   if ($view->id() !== 'duplicate_of_statistics') {
+    return;
+  }
+
+  // Avoid mutating the Views UI live-preview tempstore copy.
+  if (!empty($view->live_preview)) {
     return;
   }
 
@@ -77,39 +252,66 @@ function charts_config_views_pre_view(ViewExecutable $view, $display_id, array &
     'type' => 'date',
   ];
   $view->display_handler->overrideOption('filters', $filters);
+
+  // Absolute window strings are interpreted in the active timezone.
+  $view->element['#cache']['contexts'][] = 'timezone';
 }
 
 /**
  * Absolute start/end datetimes for the stats window.
  *
  * @return array{min: string, max: string}|null
- *   Storage-format datetimes, or NULL when no published change requests exist.
+ *   User-timezone datetimes for the datetime Views filter, or NULL when no
+ *   published change requests exist.
  */
 function charts_config_change_request_start_window(): ?array {
   $database = \Drupal::database();
+  $now = gmdate('Y-m-d\TH:i:s');
   $max = $database->query(
     "SELECT MAX(d.field_date_and_time_value)
      FROM {node__field_date_and_time} d
      INNER JOIN {node_field_data} n ON n.nid = d.entity_id AND n.langcode = d.langcode
-     WHERE n.status = 1 AND n.type = :type AND d.deleted = 0",
-    [':type' => 'change_request']
+     WHERE n.status = 1 AND n.type = :type AND d.deleted = 0
+       AND d.field_date_and_time_value <= :now",
+    [
+      ':type' => 'change_request',
+      ':now' => $now,
+    ]
   )->fetchField();
 
-  if (!$max) {
+  return charts_config_window_from_max_datetime($max === FALSE ? NULL : (string) $max);
+}
+
+/**
+ * Builds a 365-day window ending at the given storage datetime.
+ *
+ * Datetime Views filters interpret type=date strings in the active user
+ * timezone, so UTC storage instants are converted before formatting.
+ *
+ * @param string|null $max
+ *   The latest change-request start datetime in UTC storage format, or NULL.
+ *
+ * @return array{min: string, max: string}|null
+ *   User-timezone datetimes, or NULL when $max is empty or invalid.
+ */
+function charts_config_window_from_max_datetime(?string $max): ?array {
+  if ($max === NULL || $max === '') {
     return NULL;
   }
 
   try {
-    $end = new \DateTimeImmutable((string) $max);
+    $utc = new \DateTimeZone('UTC');
+    $end = new \DateTimeImmutable($max, $utc);
   }
   catch (\Exception $e) {
     return NULL;
   }
 
   $start = $end->modify('-365 days');
+  $user_tz = new \DateTimeZone(date_default_timezone_get());
 
   return [
-    'min' => $start->format('Y-m-d\TH:i:s'),
-    'max' => $end->format('Y-m-d\TH:i:s'),
+    'min' => $start->setTimezone($user_tz)->format('Y-m-d\TH:i:s'),
+    'max' => $end->setTimezone($user_tz)->format('Y-m-d\TH:i:s'),
   ];
 }

@@ -24,7 +24,6 @@
 @use 'components/form' as component_form;
 @use 'components/hamburger-menu';
 @use 'components/icons';
-@use 'components/inline-form';
 @use 'components/input';
 @use 'components/item-list';
 @use 'components/link';
@@ -41,7 +40,6 @@
 @use 'components/tabledrag';
 @use 'components/tables';
 @use 'components/tableselect';
-@use 'components/tablesort';
 @use 'components/tabs';
 @use 'components/taxonomy-list';
 @use 'components/text-with-summary-images';

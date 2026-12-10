@@ -11,7 +11,7 @@ id: node.change_request.field_it_client_services
 field_name: field_it_client_services
 entity_type: node
 bundle: change_request
-label: 'Client Services (One Vote)'
+label: 'IT Client Services (One Vote)'
 description: ''
 required: true
 translatable: false

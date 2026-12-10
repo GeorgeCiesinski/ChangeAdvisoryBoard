@@ -17,10 +17,10 @@ settings:
   allowed_values:
     -
       value: associate_director_emerging_technologies
-      label: 'Associate Director, Platform Engineering'
+      label: 'Associate Director, Emerging Technologies'
     -
       value: associate_director_infrastructure_operations
-      label: 'Associate Director, Infrastructure'
+      label: 'Associate Director, Infrastructure & Operations'
     -
       value: delegate
       label: Delegate

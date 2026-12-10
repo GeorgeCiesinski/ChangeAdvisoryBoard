@@ -17,13 +17,13 @@ settings:
   allowed_values:
     -
       value: associate_director_it_client_communications_adoption_and_support
-      label: 'Associate Director, Client Experience'
+      label: 'Associate Director, IT Client Communications, Adoption, and Support'
     -
       value: associate_director_technology_and_support
-      label: 'Associate Director, Support Services'
+      label: 'Associate Director, Technology and Support'
     -
       value: manager_technology_support
-      label: 'Manager, Support Services'
+      label: 'Manager, Technology Support'
     -
       value: delegate
       label: Delegate

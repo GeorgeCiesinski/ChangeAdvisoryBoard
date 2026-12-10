@@ -19,7 +19,8 @@ td.views-field-field-success {
 .success-unsuccessful,
 .success-partial,
 .success-successful {
-  color: white;
+  // Dark brand text (≥4.5:1); color coding lives on the swatch to stay vibrant.
+  color: $primary-blue-700;
   font-weight: bold;
   margin: 0.25rem 0;
 
@@ -37,38 +38,22 @@ td.views-field-field-success {
   }
 }
 
-.success-pending {
-  color: $primary-yellow-500;
-
-  &::before {
-    background-color: $primary-yellow-500;
-    border: 1px solid $primary-yellow-600;
-  }
+.success-pending::before {
+  background-color: $orange;
+  border: 1px solid $orange-darker;
 }
 
-.success-unsuccessful {
-  color: $red;
-
-  &::before {
-    background-color: $red;
-    border: 1px solid $red-darker;
-  }
+.success-unsuccessful::before {
+  background-color: $red;
+  border: 1px solid $red-darker;
 }
 
-.success-partial {
-  color: $blue;
-
-  &::before {
-    background-color: $blue;
-    border: 1px solid $blue-darker;
-  }
+.success-partial::before {
+  background-color: $amber;
+  border: 1px solid $amber-darker;
 }
 
-.success-successful {
-  color: $green;
-
-  &::before {
-    background-color: $green;
-    border: 1px solid $green-darker;
-  }
+.success-successful::before {
+  background-color: $green;
+  border: 1px solid $green-darker;
 }

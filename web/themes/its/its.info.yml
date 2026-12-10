@@ -1,8 +1,6 @@
 name: ITS
 type: theme
 'base theme': stable9
-starterkit: true
-# version: VERSION
 libraries:
   - its/global
   - core/normalize

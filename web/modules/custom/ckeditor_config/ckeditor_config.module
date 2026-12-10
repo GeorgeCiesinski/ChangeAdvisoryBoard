@@ -2,7 +2,7 @@
 
 /**
  * @file
- * This file loads custom configurations into core ckeditor.
+ * Custom CKEditor 5 plugin configuration overrides.
  */
 
 use Drupal\ckeditor5\Plugin\CKEditor5PluginDefinition;

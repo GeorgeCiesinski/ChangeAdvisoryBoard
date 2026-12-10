@@ -1,10 +1,32 @@
-(function ($, Drupal) {
+/**
+ * @file
+ * Adds status CSS classes to Views success field cells.
+ */
+
+(function ($, Drupal, once) {
+  /**
+   * Maps field_success cell text to success-* CSS classes.
+   *
+   * @type {Drupal~behavior}
+   *
+   * @prop {Drupal~behaviorAttach} attach
+   *   Adds the matching success-* class for each known status label.
+   */
   Drupal.behaviors.tableSuccessBehavior = {
     attach: function (context, settings) {
-      $('.views-field-field-success:contains("Pending")', context).addClass('success-pending');
-      $('.views-field-field-success:contains("Unsuccessful")', context).addClass('success-unsuccessful');
-      $('.views-field-field-success:contains("Partially Successful")', context).addClass('success-partial');
-      $('.views-field-field-success:contains("Fully Successful")', context).addClass('success-successful');
-    }
+      var classMap = {
+        Pending: 'success-pending',
+        Unsuccessful: 'success-unsuccessful',
+        'Partially Successful': 'success-partial',
+        'Fully Successful': 'success-successful',
+      };
+
+      $(once('tableSuccess', '.views-field-field-success', context)).each(function () {
+        var label = $(this).text().trim();
+        if (Object.prototype.hasOwnProperty.call(classMap, label)) {
+          $(this).addClass(classMap[label]);
+        }
+      });
+    },
   };
-})(jQuery, Drupal);
+})(jQuery, Drupal, once);

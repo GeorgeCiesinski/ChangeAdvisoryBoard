@@ -1,31 +1,31 @@
 # Pantheon hosting
 
-This project deploys to a Pantheon sandbox. Fill in the URLs after you create the site.
+This project deploys to Pantheon. Environment URLs:
 
 | Environment | URL |
 | --- | --- |
-| Dev | https://dev-YOUR-SITE.pantheonsite.io/ |
-| Test | https://test-YOUR-SITE.pantheonsite.io/ |
-| Live | https://live-YOUR-SITE.pantheonsite.io/ |
-
-Outbound update and user-account notification emails are disabled in exported config (`demo@example.com`, empty update notification list, user `notify.*` flags off) so this sandbox does not message real CAB staff. Workplace SAML SSO is removed; see [ANONYMIZATION.md](ANONYMIZATION.md) for demo logins and scrubbed content.
+| Dev  | https://dev-changeadvisory.pantheonsite.io/  |
+| Test | https://test-changeadvisory.pantheonsite.io/ |
+| Live | https://live-changeadvisory.pantheonsite.io/ |
 
 ## CI / branch flow
 
-This project uses CI/CD to ensure code quality and automate deployments to Pantheon's **Dev**, **Test**, and **Live** environments.
+CI/CD runs quality checks and deploys code to Pantheon **Dev**, **Test**, and **Live**.
 
 - PRs into `develop` run [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) (format, lint, test, then theme build).
 - PRs into `main` must come from `develop` ([`.github/workflows/main-source-gate.yml`](../.github/workflows/main-source-gate.yml)).
-- Pushes to `develop` or `main` run [`.github/workflows/deploy-pantheon.yml`](../.github/workflows/deploy-pantheon.yml) with the below behaviour (depending on destination branch):
+- Pushes to `develop` or `main` run [`.github/workflows/deploy-pantheon.yml`](../.github/workflows/deploy-pantheon.yml):
 
-| GitHub branch | Pantheon                                                                                        |
-| ------------- | ----------------------------------------------------------------------------------------------- |
-| `develop`     | Push → Pantheon **Dev** Promote **Dev** → **Test** (staging — QA here before promoting to prod) |
-| `main`        | Push → Pantheon **Dev** Promote **Dev** → **Test** Promote **Test** → **Live** (production)     |
+| GitHub branch | Pantheon |
+| ------------- | -------- |
+| `develop`     | Push → Pantheon **Dev**, then promote **Dev** → **Test** |
+| `main`        | Push → Pantheon **Dev**, promote **Dev** → **Test**, then **Test** → **Live** |
 
-**Note:** GitHub must have repository secrets `PANTHEON_MACHINE_TOKEN` (PAT) and `PANTHEON_SSH_KEY`, plus variable `PANTHEON_SITE` specifying the machine-name on Pantheon. Pantheon PATs expire after 90 days so this secret must be rotated every three months for automated deployment to work.
+Deploy uses GitHub repository secrets `PANTHEON_MACHINE_TOKEN` and `PANTHEON_SSH_KEY`, and variable `PANTHEON_SITE` set to `changeadvisory`. Pantheon machine tokens (PATs) expire after 90 days.
 
-## One-time content import
+The deploy workflow declares GitHub Environments `dev`, `test`, and `live` (each with the Pantheon URL above). They appear under the repository **Deployments** / **Environments** pages: pushes to `develop` update **dev** and **test**; pushes to `main` also update **live**.
+
+## Content import
 
 After the first successful code deploy to Dev (Integrated Composer build must be green), import local DB and files once.
 
@@ -33,9 +33,9 @@ The easiest method for a one-time local dump is to use the Pantheon Dashboard to
 
 ```bash
 ddev start
-ddev export-db --file=/tmp/cab.sql.gz
+ddev export-db --file=/tmp/its.sql.gz
 # Archive contents of files/ (not a nested files/ folder). COPYFILE_DISABLE skips macOS ._ junk.
-COPYFILE_DISABLE=1 tar -C web/sites/default/files -czf /tmp/cab-files.tar.gz .
+COPYFILE_DISABLE=1 tar -C web/sites/default/files -czf /tmp/its-files.tar.gz .
 ```
 
-Once the backups have been generated, go to the Pantheon portal for your site and upload the database and files manually. In practice this works better than Terminus commands. Finally, clone the files and database to the Pantheon **test** and **live** environments.
+Once the backups have been generated, you can go to the Pantheon portal for your site and upload the database and files manually. In my experience, this works better than Terminus commands. Finally, you can clone the files & database to the Pantheon **test** and **live** environment. 

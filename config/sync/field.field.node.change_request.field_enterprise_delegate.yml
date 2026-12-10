@@ -10,8 +10,8 @@ id: node.change_request.field_enterprise_delegate
 field_name: field_enterprise_delegate
 entity_type: node
 bundle: change_request
-label: 'Applications Delegates'
-description: 'Applications delegate first and last name. Separate individuals using commas.'
+label: 'Enterprise Applications Delegates'
+description: 'Enterprise Applications delegate first and last name. Separate individuals using commas.'
 required: false
 translatable: false
 default_value: {  }

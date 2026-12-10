@@ -4,7 +4,7 @@
     "src": "fonts/roboto-mono-v23-latin-regular.woff2"
   },
   "src/js/global.js": {
-    "file": "assets/global-js-BVd8T5kt.js",
+    "file": "assets/global-js-wRw0L9p0.js",
     "name": "global-js",
     "src": "src/js/global.js",
     "isEntry": true
@@ -22,11 +22,6 @@
   "src/scss/components/file.scss": {
     "file": "assets/file-B9ExzjzC.css",
     "src": "src/scss/components/file.scss",
-    "isEntry": true
-  },
-  "src/scss/components/image-widget.scss": {
-    "file": "assets/image-widget-BNUChD9u.css",
-    "src": "src/scss/components/image-widget.scss",
     "isEntry": true
   },
   "src/scss/components/indented.scss": {
@@ -55,7 +50,7 @@
     "isEntry": true
   },
   "src/scss/global.scss": {
-    "file": "assets/global-lTCQ88GG.css",
+    "file": "assets/global-GHvfAvbX.css",
     "src": "src/scss/global.scss",
     "isEntry": true
   }

@@ -27,15 +27,32 @@ jobs:
           cache: npm
           cache-dependency-path: web/themes/its/package-lock.json
 
-      - name: Install dependencies
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: gd, sqlite3, pdo_sqlite
+          coverage: none
+          tools: composer:v2
+
+      - name: Install theme dependencies
         run: npm ci --prefix web/themes/its
 
-      - name: Validate
-        run: npm run validate --prefix web/themes/its
+      - name: Install Composer dependencies
+        run: composer install --no-interaction --prefer-dist
 
-  deploy:
+      - name: Prepare PHPUnit output directory
+        run: mkdir -p web/sites/simpletest/browser_output
+
+      - name: Validate
+        run: npm run validate
+
+  deploy-dev:
     runs-on: ubuntu-latest
     needs: validate
+    environment:
+      name: dev
+      url: https://dev-changeadvisory.pantheonsite.io/
     permissions:
       contents: read
       deployments: write
@@ -44,9 +61,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      # Install Terminus before push-to-pantheon so it stays on PATH for later
-      # env:deploy steps. push-to-pantheon alone skips Terminus on non-main
-      # branches (PANTHEON_DEPLOY_SKIPPED), and installing after it conflicts.
+      # Install Terminus before push-to-pantheon so it stays on PATH.
+      # push-to-pantheon alone skips Terminus on non-main branches
+      # (PANTHEON_DEPLOY_SKIPPED), and installing after it conflicts.
       - name: Install Terminus
         uses: pantheon-systems/terminus-github-actions@v1
         with:
@@ -64,10 +81,42 @@ jobs:
           skip_build_tools: true
           skip_terminus_install: true
 
+  deploy-test:
+    runs-on: ubuntu-latest
+    needs: deploy-dev
+    environment:
+      name: test
+      url: https://test-changeadvisory.pantheonsite.io/
+    permissions:
+      contents: read
+      deployments: write
+      pull-requests: read
+    steps:
+      - name: Install Terminus
+        uses: pantheon-systems/terminus-github-actions@v1
+        with:
+          pantheon-machine-token: ${{ secrets.PANTHEON_MACHINE_TOKEN }}
+
       - name: Deploy Dev to Test
         run: terminus env:deploy "${{ vars.PANTHEON_SITE }}.test" --note="GitHub Actions ${{ github.sha }} (${{ github.ref_name }})" --yes
 
-      # Production only after merge to main (after Test has been used for QA from develop).
+  # Production only after merge to main (after Test has been used for QA from develop).
+  deploy-live:
+    runs-on: ubuntu-latest
+    needs: deploy-test
+    if: github.ref == 'refs/heads/main'
+    environment:
+      name: live
+      url: https://live-changeadvisory.pantheonsite.io/
+    permissions:
+      contents: read
+      deployments: write
+      pull-requests: read
+    steps:
+      - name: Install Terminus
+        uses: pantheon-systems/terminus-github-actions@v1
+        with:
+          pantheon-machine-token: ${{ secrets.PANTHEON_MACHINE_TOKEN }}
+
       - name: Deploy Test to Live
-        if: github.ref == 'refs/heads/main'
         run: terminus env:deploy "${{ vars.PANTHEON_SITE }}.live" --note="GitHub Actions ${{ github.sha }}" --yes

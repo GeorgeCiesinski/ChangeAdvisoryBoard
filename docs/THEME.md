@@ -12,10 +12,14 @@ web/themes/its/
   src/scss/components/     partials and component libraries
   src/scss/layout/         page chrome and views layout
   src/js/global.js         sitewide behaviors entry
-  src/js/behaviors/        Drupal.behaviors
+  src/js/behaviors/        Drupal.behaviors (+ *.test.js Vitest specs)
+  src/js/test/setup.js     Vitest Drupal/jQuery/once globals
   dist/                    production build (committed)
   overrides/               calendar_view and fieldgroup replacements
 ```
+
+Behavior files use Drupal-style `@file` headers and `@type {Drupal~behavior}` JSDoc. Run `npm run test:js` from the project root after JS changes.
+
 
 ## Breakpoints
 

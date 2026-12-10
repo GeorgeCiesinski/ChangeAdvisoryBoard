@@ -53,7 +53,8 @@
         "drupal/smtp": "^1.2",
         "drupal/vite": "^1.5",
         "drush/drush": "^12.2",
-        "google/charts": "45"
+        "google/charts": "45",
+        "pantheon-systems/drupal-integrations": "^10"
     },
     "conflict": {
         "drupal/drupal": "*"
@@ -63,10 +64,16 @@
     "config": {
         "allow-plugins": {
             "composer/installers": true,
+            "dealerdirect/phpcodesniffer-composer-installer": true,
             "drupal/core-composer-scaffold": true,
             "drupal/core-project-message": true,
+            "php-http/discovery": true,
             "phpstan/extension-installer": true,
-            "dealerdirect/phpcodesniffer-composer-installer": true
+            "symfony/runtime": true,
+            "tbachert/spi": false
+        },
+        "platform": {
+            "php": "8.3.0"
         },
         "sort-packages": true,
         "audit": {
@@ -77,6 +84,12 @@
         "drupal-scaffold": {
             "locations": {
                 "web-root": "web/"
+            },
+            "file-mapping": {
+                "[web-root]/sites/example.settings.local.php": false,
+                "[project-root]/.editorconfig": false,
+                "[project-root]/.gitattributes": false,
+                "[project-root]/pantheon.upstream.yml": false
             }
         },
         "installer-paths": {
@@ -109,6 +122,9 @@
             ],
             "libraries/{$name}": [
               "type:drupal-library"
+            ],
+            "web/private/scripts/quicksilver/{$name}/": [
+                "type:quicksilver-script"
             ]
         },
         "drupal-core-project-message": {
@@ -132,5 +148,15 @@
                 "      composer remove drupal/core-project-message"
             ]
         }
+    },
+    "require-dev": {
+        "drupal/core-dev": "^10"
+    },
+    "scripts": {
+        "test:php": "mkdir -p web/sites/simpletest/browser_output && phpunit --configuration=\"$PWD/phpunit.xml.dist\" --testsuite=custom",
+        "test:php:unit": "mkdir -p web/sites/simpletest/browser_output && phpunit --configuration=\"$PWD/phpunit.xml.dist\" --testsuite=unit",
+        "test:php:kernel": "mkdir -p web/sites/simpletest/browser_output && phpunit --configuration=\"$PWD/phpunit.xml.dist\" --testsuite=kernel",
+        "lint:php": "phpcs --standard=Drupal,DrupalPractice --extensions=php,module,inc,install,info,yml web/modules/custom",
+        "lint:php:fix": "phpcbf --standard=Drupal,DrupalPractice --extensions=php,module,inc,install,info,yml web/modules/custom"
     }
 }

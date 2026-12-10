@@ -14,6 +14,7 @@ is_admin: null
 permissions:
   - 'create change_request content'
   - 'edit own change_request content'
+  - 'view change_request revisions'
   - 'view field_board_outcome'
   - 'view field_chair_approval'
   - 'view field_change_executed'
